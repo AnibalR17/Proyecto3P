@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Form version="1.3" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JPanelFormInfo">
+  <Properties><Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="fb" green="f7" red="f4" type="rgb"/></Property></Properties>
+  <AuxValues>
+    <AuxValue name="FormSettings_autoResourcing" type="java.lang.Integer" value="0"/>
+    <AuxValue name="FormSettings_autoSetComponentName" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_generateFQN" type="java.lang.Boolean" value="true"/>
+    <AuxValue name="FormSettings_generateMnemonicsCode" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_i18nAutoMode" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_layoutCodeTarget" type="java.lang.Integer" value="1"/>
+    <AuxValue name="FormSettings_listenerGenerationStyle" type="java.lang.Integer" value="3"/>
+    <AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2"/>
+  </AuxValues>
+  <Layout>
+    <DimensionLayout dim="0">
+      <Group type="103" groupAlignment="0" attributes="0">
+        <Group type="102" attributes="0">
+          <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
+          <Group type="103" groupAlignment="0" attributes="0">
+            <Component id="lblTitulo" min="0" pref="910" max="32767" attributes="0"/>
+            <Group type="103" groupAlignment="0" attributes="0">
+              <Group type="102" attributes="0">
+                <Component id="lblBuscar" min="-2" pref="-1" max="-2" attributes="0"/>
+                <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+                <Component id="txtBuscar" min="0" pref="250" max="32767" attributes="0"/>
+                <EmptySpace min="-2" pref="18" max="-2" attributes="0"/>
+                <Component id="lblEstado" min="-2" pref="-1" max="-2" attributes="0"/>
+                <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+                <Component id="cmbEstado" min="-2" pref="120" max="-2" attributes="0"/>
+                <EmptySpace min="-2" pref="18" max="-2" attributes="0"/>
+                <Component id="btnVer" min="-2" pref="110" max="-2" attributes="0"/>
+                <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
+                <Component id="btnActualizar" min="-2" pref="110" max="-2" attributes="0"/>
+              </Group>
+              <Group type="102" attributes="0">
+                <Component id="lblTecnico" min="-2" pref="-1" max="-2" attributes="0"/>
+                <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
+                <Component id="cmbTecnico" min="0" pref="400" max="32767" attributes="0"/>
+                <EmptySpace min="-2" pref="18" max="-2" attributes="0"/>
+                <Component id="btnAsignar" min="-2" pref="160" max="-2" attributes="0"/>
+              </Group>
+              <Component id="lblAsignacion" min="0" pref="200" max="32767" attributes="0"/>
+            </Group>
+            <Component id="spReportes" min="0" pref="910" max="32767" attributes="0"/>
+          </Group>
+          <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
+        </Group>
+      </Group>
+    </DimensionLayout>
+    <DimensionLayout dim="1">
+      <Group type="103" groupAlignment="0" attributes="0">
+        <Group type="102" attributes="0">
+          <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
+          <Component id="lblTitulo" min="-2" pref="-1" max="-2" attributes="0"/>
+          <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
+          <Group type="102" attributes="0">
+            <Group type="103" groupAlignment="3" attributes="0">
+              <Component id="lblBuscar" min="-2" pref="-1" max="-2" attributes="0"/>
+              <Component id="txtBuscar" min="-2" pref="30" max="-2" attributes="0"/>
+              <Component id="lblEstado" min="-2" pref="-1" max="-2" attributes="0"/>
+              <Component id="cmbEstado" min="-2" pref="30" max="-2" attributes="0"/>
+              <Component id="btnVer" min="-2" pref="32" max="-2" attributes="0"/>
+              <Component id="btnActualizar" min="-2" pref="32" max="-2" attributes="0"/>
+            </Group>
+            <EmptySpace min="-2" pref="16" max="-2" attributes="0"/>
+            <Group type="103" groupAlignment="3" attributes="0">
+              <Component id="lblTecnico" min="-2" pref="-1" max="-2" attributes="0"/>
+              <Component id="cmbTecnico" min="-2" pref="30" max="-2" attributes="0"/>
+              <Component id="btnAsignar" min="-2" pref="32" max="-2" attributes="0"/>
+            </Group>
+            <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+            <Component id="lblAsignacion" min="-2" pref="-1" max="-2" attributes="0"/>
+          </Group>
+          <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
+          <Component id="spReportes" min="120" pref="190" max="32767" attributes="0"/>
+          <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
+        </Group>
+      </Group>
+    </DimensionLayout>
+  </Layout>
+  <SubComponents>
+    <Component class="javax.swing.JLabel" name="lblBuscar">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Buscar"/>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Segoe UI" size="12" style="1"/></Property>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="37" green="29" red="1f" type="rgb"/></Property>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JTextField" name="txtBuscar">
+    </Component>
+    <Component class="javax.swing.JLabel" name="lblEstado">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Estado"/>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Segoe UI" size="12" style="1"/></Property>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="37" green="29" red="1f" type="rgb"/></Property>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JComboBox" name="cmbEstado">
+      <Properties>
+        <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor"><StringArray count="3"><StringItem index="0" value="Todos"/><StringItem index="1" value="Activo"/><StringItem index="2" value="Anulado"/></StringArray></Property>
+      </Properties>
+      <Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cmbEstadoActionPerformed"/></Events>
+      <AuxValues><AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;java.lang.String&gt;"/></AuxValues>
+    </Component>
+    <Component class="javax.swing.JButton" name="btnVer">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Ver PDF"/>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Segoe UI" size="12" style="1"/></Property>
+        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="d8" green="4e" red="1d" type="rgb"/></Property>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="ff" red="ff" type="rgb"/></Property>
+      </Properties>
+      <Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnVerActionPerformed"/></Events>
+    </Component>
+    <Component class="javax.swing.JButton" name="btnActualizar">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Actualizar"/>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Segoe UI" size="12" style="1"/></Property>
+        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="d8" green="4e" red="1d" type="rgb"/></Property>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="ff" red="ff" type="rgb"/></Property>
+      </Properties>
+      <Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnActualizarActionPerformed"/></Events>
+    </Component>
+    <Component class="javax.swing.JLabel" name="lblTecnico">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Técnico del evento"/>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Segoe UI" size="12" style="1"/></Property>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="37" green="29" red="1f" type="rgb"/></Property>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JComboBox" name="cmbTecnico">
+      <AuxValues><AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;com.mycompany.proyecto3p.vista.PanelReportes.Item&gt;"/></AuxValues>
+    </Component>
+    <Component class="javax.swing.JButton" name="btnAsignar">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Asignar técnico"/>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Segoe UI" size="12" style="1"/></Property>
+        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="d8" green="4e" red="1d" type="rgb"/></Property>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="ff" red="ff" type="rgb"/></Property>
+      </Properties>
+      <Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnAsignarActionPerformed"/></Events>
+    </Component>
+    <Component class="javax.swing.JLabel" name="lblAsignacion">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="La asignación se aplica al evento del reporte seleccionado."/>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Segoe UI" size="12" style="1"/></Property>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="37" green="29" red="1f" type="rgb"/></Property>
+      </Properties>
+    </Component>
+    <Container class="javax.swing.JScrollPane" name="spReportes">
+      <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+      <SubComponents>
+        <Component class="javax.swing.JTable" name="tabla">
+          <Properties>
+            <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor"><Table columnCount="7" rowCount="0"><Column editable="false" title="N.º solicitud" type="java.lang.String"/><Column editable="false" title="Evento" type="java.lang.String"/><Column editable="false" title="Técnico" type="java.lang.String"/><Column editable="false" title="Generado" type="java.lang.String"/><Column editable="false" title="Estado" type="java.lang.String"/><Column editable="false" title="Archivo PDF" type="java.lang.String"/><Column editable="false" title="Token QR" type="java.lang.String"/></Table></Property>
+            <Property name="rowHeight" type="int" value="24"/>
+          </Properties>
+        </Component>
+      </SubComponents>
+    </Container>
+    <Component class="javax.swing.JLabel" name="lblTitulo">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Reportes generados"/>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Segoe UI" size="24" style="1"/></Property>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="37" green="29" red="1f" type="rgb"/></Property>
+        <Property name="horizontalAlignment" type="int" value="0"/>
+      </Properties>
+    </Component>
+  </SubComponents>
+</Form>
