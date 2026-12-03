@@ -4,6 +4,18 @@
  */
 package com.mycompany.proyecto3p.vista;
 
+import com.ara.audiovisual.modelo.Usuario;
+import com.mycompany.proyecto3p.servicio.ServicioSql;
+import com.mycompany.proyecto3p.persistencia.ReservasSql;
+import com.mycompany.proyecto3p.persistencia.MovimientosSql;
+import com.mycompany.proyecto3p.persistencia.ReportesSql;
+import com.mycompany.proyecto3p.persistencia.CalendarioSql;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.function.Supplier;
+import javax.swing.JButton;
+import javax.swing.JPanel;
+
 /**
  *
  * @author Admin
@@ -12,34 +24,26 @@ public class FrmPrincipal extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmPrincipal.class.getName());
 
+    private final ServicioSql servicios;
+    private final Usuario usuario;
+    private final Map<JButton, JPanel> paneles = new LinkedHashMap<>();
+    private boolean sesionCerrada;
+
     /**
      * Creates new form FrmPrincipal
      */
     public FrmPrincipal() {
-        initComponents();
-        mostrarPanel(new PanelDashboard());
-        
-        
-          
-    btndashboard.setBackground(new java.awt.Color(219, 234, 254));
-    btndashboard.setForeground(new java.awt.Color(30, 58, 138));
-
-    java.awt.Color fondoNormal = new java.awt.Color(255, 255, 255);
-    java.awt.Color textoNormal = new java.awt.Color(31, 41, 55);
-
-    btninventario.setBackground(fondoNormal);
-    btninventario.setForeground(textoNormal);
-    btneventos.setBackground(fondoNormal);
-    btneventos.setForeground(textoNormal);
-    btnreservas.setBackground(fondoNormal);
-    btnreservas.setForeground(textoNormal);
-    btnsalidas.setBackground(fondoNormal);
-    btnsalidas.setForeground(textoNormal);
-    btnreportes.setBackground(fondoNormal);
-    btnreportes.setForeground(textoNormal);
+        this(null, null);
     }
-    
 
+    public FrmPrincipal(ServicioSql servicios, Usuario usuario) {
+        this.servicios = servicios;
+        this.usuario = usuario;
+        initComponents();
+        configurarSesion();
+        mostrarPanel(btndashboard, () -> new PanelDashboard(servicios, usuario));
+        setLocationRelativeTo(null);
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -58,6 +62,10 @@ public class FrmPrincipal extends javax.swing.JFrame {
         btnreservas = new javax.swing.JButton();
         btnsalidas = new javax.swing.JButton();
         btnreportes = new javax.swing.JButton();
+        btnbitacora = new javax.swing.JButton();
+        btnequipos = new javax.swing.JButton();
+        btncalendario = new javax.swing.JButton();
+        btntecnicos = new javax.swing.JButton();
         PanelContenido = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -104,40 +112,73 @@ public class FrmPrincipal extends javax.swing.JFrame {
         btnreportes.setOpaque(true);
         btnreportes.addActionListener(this::btnreportesActionPerformed);
 
+        btnbitacora.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnbitacora.setForeground(new java.awt.Color(31, 41, 55));
+        btnbitacora.setText("Bitácora");
+        btnbitacora.setOpaque(true);
+        btnbitacora.addActionListener(this::btnbitacoraActionPerformed);
+
+        btnequipos.setFont(new java.awt.Font("Segoe UI",1,14));
+        btnequipos.setForeground(new java.awt.Color(31,41,55));
+        btnequipos.setText("Equipos");
+        btnequipos.setOpaque(true);
+        btnequipos.addActionListener(this::btnequiposActionPerformed);
+
+        btncalendario.setFont(new java.awt.Font("Segoe UI",1,14));
+        btncalendario.setForeground(new java.awt.Color(31,41,55));
+        btncalendario.setText("Calendario");
+        btncalendario.setOpaque(true);
+        btncalendario.addActionListener(this::btncalendarioActionPerformed);
+
+        btntecnicos.setFont(new java.awt.Font("Segoe UI",1,14));
+        btntecnicos.setForeground(new java.awt.Color(31,41,55));
+        btntecnicos.setText("Técnicos");
+        btntecnicos.setOpaque(true);
+        btntecnicos.addActionListener(this::btntecnicosActionPerformed);
+
         javax.swing.GroupLayout PanelMenuLateralLayout = new javax.swing.GroupLayout(PanelMenuLateral);
         PanelMenuLateral.setLayout(PanelMenuLateralLayout);
         PanelMenuLateralLayout.setHorizontalGroup(
             PanelMenuLateralLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(PanelMenuLateralLayout.createSequentialGroup()
-                .addGap(41, 41, 41)
-                .addGroup(PanelMenuLateralLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(btndashboard, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(btninventario, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(btneventos, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(btnreservas, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(btnsalidas, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(btnreportes, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addContainerGap(43, Short.MAX_VALUE))
+            .addGroup(PanelMenuLateralLayout.createSequentialGroup().addGap(30,30,30)
+                .addGroup(PanelMenuLateralLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING,false)
+                    .addComponent(jLabel1,javax.swing.GroupLayout.DEFAULT_SIZE,javax.swing.GroupLayout.DEFAULT_SIZE,Short.MAX_VALUE)
+                    .addComponent(btndashboard,javax.swing.GroupLayout.DEFAULT_SIZE,javax.swing.GroupLayout.DEFAULT_SIZE,Short.MAX_VALUE)
+                    .addComponent(btninventario,javax.swing.GroupLayout.DEFAULT_SIZE,javax.swing.GroupLayout.DEFAULT_SIZE,Short.MAX_VALUE)
+                    .addComponent(btnequipos,javax.swing.GroupLayout.DEFAULT_SIZE,javax.swing.GroupLayout.DEFAULT_SIZE,Short.MAX_VALUE)
+                    .addComponent(btneventos,javax.swing.GroupLayout.DEFAULT_SIZE,javax.swing.GroupLayout.DEFAULT_SIZE,Short.MAX_VALUE)
+                    .addComponent(btnreservas,javax.swing.GroupLayout.DEFAULT_SIZE,javax.swing.GroupLayout.DEFAULT_SIZE,Short.MAX_VALUE)
+                    .addComponent(btncalendario,javax.swing.GroupLayout.DEFAULT_SIZE,javax.swing.GroupLayout.DEFAULT_SIZE,Short.MAX_VALUE)
+                    .addComponent(btnsalidas,javax.swing.GroupLayout.DEFAULT_SIZE,javax.swing.GroupLayout.DEFAULT_SIZE,Short.MAX_VALUE)
+                    .addComponent(btnreportes,javax.swing.GroupLayout.DEFAULT_SIZE,javax.swing.GroupLayout.DEFAULT_SIZE,Short.MAX_VALUE)
+                    .addComponent(btntecnicos,javax.swing.GroupLayout.DEFAULT_SIZE,javax.swing.GroupLayout.DEFAULT_SIZE,Short.MAX_VALUE)
+                    .addComponent(btnbitacora,javax.swing.GroupLayout.DEFAULT_SIZE,javax.swing.GroupLayout.DEFAULT_SIZE,Short.MAX_VALUE))
+                .addContainerGap(30,Short.MAX_VALUE))
         );
         PanelMenuLateralLayout.setVerticalGroup(
-            PanelMenuLateralLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(PanelMenuLateralLayout.createSequentialGroup()
-                .addGap(35, 35, 35)
-                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(42, 42, 42)
+            PanelMenuLateralLayout.createSequentialGroup().addGap(20,20,20)
+                .addComponent(jLabel1,javax.swing.GroupLayout.PREFERRED_SIZE,64,javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(20,20,20)
                 .addComponent(btndashboard)
-                .addGap(33, 33, 33)
+                .addGap(12,12,12)
                 .addComponent(btninventario)
-                .addGap(37, 37, 37)
+                .addGap(12,12,12)
+                .addComponent(btnequipos)
+                .addGap(12,12,12)
                 .addComponent(btneventos)
-                .addGap(41, 41, 41)
+                .addGap(12,12,12)
                 .addComponent(btnreservas)
-                .addGap(43, 43, 43)
+                .addGap(12,12,12)
+                .addComponent(btncalendario)
+                .addGap(12,12,12)
                 .addComponent(btnsalidas)
-                .addGap(42, 42, 42)
+                .addGap(12,12,12)
                 .addComponent(btnreportes)
-                .addContainerGap(54, Short.MAX_VALUE))
+                .addGap(12,12,12)
+                .addComponent(btntecnicos)
+                .addGap(12,12,12)
+                .addComponent(btnbitacora)
+                .addContainerGap(20,Short.MAX_VALUE)
         );
 
         PanelContenido.setLayout(new java.awt.BorderLayout());
@@ -167,49 +208,32 @@ public class FrmPrincipal extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btninventarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btninventarioActionPerformed
-       seleccionarBotonMenu(btninventario);
-       
-       seleccionarBotonMenu(btninventario);
-       mostrarPanel(new PanelInventario());
-        
-        
+        mostrarPanel(btninventario, () -> new PanelInventario(servicios, usuario));
     }//GEN-LAST:event_btninventarioActionPerformed
 
     private void btndashboardActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btndashboardActionPerformed
-       seleccionarBotonMenu(btndashboard);
-       
-       seleccionarBotonMenu(btndashboard);
-       mostrarPanel(new PanelDashboard());
-        
-        
+        mostrarPanel(btndashboard, () -> new PanelDashboard(servicios, usuario));
     }//GEN-LAST:event_btndashboardActionPerformed
 
     private void btneventosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btneventosActionPerformed
-        seleccionarBotonMenu(btneventos);
-        
-        seleccionarBotonMenu(btneventos);
-        mostrarPanel(new PanelEventos());
-        
-        
+        mostrarPanel(btneventos, () -> new PanelEventos(servicios, usuario));
     }//GEN-LAST:event_btneventosActionPerformed
 
     private void btnreservasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnreservasActionPerformed
-        seleccionarBotonMenu(btnreservas);
-        
-        
+        mostrarPanel(btnreservas, () -> servicios == null ? new PanelReservas() : new PanelReservas(new ReservasSql(servicios, usuario)));
     }//GEN-LAST:event_btnreservasActionPerformed
 
     private void btnsalidasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnsalidasActionPerformed
-        seleccionarBotonMenu(btnsalidas);
-        
-        
+        mostrarPanel(btnsalidas, () -> servicios == null ? new PanelSalidasDevoluciones() : new PanelSalidasDevoluciones(new MovimientosSql(servicios, usuario)));
     }//GEN-LAST:event_btnsalidasActionPerformed
 
     private void btnreportesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnreportesActionPerformed
-        seleccionarBotonMenu(btnreportes);
-        
-        
+        mostrarPanel(btnreportes, () -> servicios == null ? new PanelReportes() : new PanelReportes(new ReportesSql(servicios, usuario)));
     }//GEN-LAST:event_btnreportesActionPerformed
+
+    private void btnbitacoraActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnbitacoraActionPerformed
+        mostrarPanel(btnbitacora, () -> new PanelBitacora(servicios, usuario));
+    }//GEN-LAST:event_btnbitacoraActionPerformed
 
     /**
      * @param args the command line arguments
@@ -233,12 +257,28 @@ public class FrmPrincipal extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new FrmPrincipal().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new FrmLogin().setVisible(true));
     }
 
+    private void btnequiposActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnequiposActionPerformed
+        mostrarPanel(btnequipos, () -> new PanelEquipos(servicios,usuario));
+    }//GEN-LAST:event_btnequiposActionPerformed
+
+    private void btncalendarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btncalendarioActionPerformed
+        mostrarPanel(btncalendario, () -> servicios == null ? new PanelCalendario() : new PanelCalendario(new CalendarioSql(servicios,usuario)));
+    }//GEN-LAST:event_btncalendarioActionPerformed
+
+    private void btntecnicosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btntecnicosActionPerformed
+        mostrarPanel(btntecnicos, () -> new PanelTecnicos(servicios,usuario));
+    }//GEN-LAST:event_btntecnicosActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnequipos;
+    private javax.swing.JButton btncalendario;
+    private javax.swing.JButton btntecnicos;
     private javax.swing.JPanel PanelContenido;
     private javax.swing.JPanel PanelMenuLateral;
+    private javax.swing.JButton btnbitacora;
     private javax.swing.JButton btndashboard;
     private javax.swing.JButton btneventos;
     private javax.swing.JButton btninventario;
@@ -249,27 +289,61 @@ public class FrmPrincipal extends javax.swing.JFrame {
     // End of variables declaration//GEN-END:variables
 
     private void seleccionarBotonMenu(javax.swing.JButton botonActivo) {
+        for (java.awt.Component componente : PanelMenuLateral.getComponents()) {
+            if (componente instanceof JButton boton) {
+                boton.setBackground(java.awt.Color.WHITE);
+                boton.setForeground(new java.awt.Color(31, 41, 55));
+            }
+        }
+        botonActivo.setBackground(new java.awt.Color(219, 234, 254));
+        botonActivo.setForeground(new java.awt.Color(30, 58, 138));
+    }
 
-    java.awt.Color fondoNormal = new java.awt.Color(255, 255, 255);
-    java.awt.Color textoNormal = new java.awt.Color(31, 41, 55);
+    private void mostrarPanel(JButton boton, Supplier<? extends JPanel> crearPanel) {
+        try {
+            JPanel panel = paneles.get(boton);
+            if (panel == null) {
+                panel = crearPanel.get();
+                paneles.put(boton, panel);
+            } else if (panel instanceof PanelActualizable actualizable) {
+                actualizable.refrescar();
+            }
+            mostrarPanel(panel);
+            seleccionarBotonMenu(boton);
+        } catch (RuntimeException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this, ex.getMessage(),
+                    "No se pudieron cargar los datos", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
+    }
 
-    btndashboard.setBackground(fondoNormal);
-    btndashboard.setForeground(textoNormal);
-    btninventario.setBackground(fondoNormal);
-    btninventario.setForeground(textoNormal);
-    btneventos.setBackground(fondoNormal);
-    btneventos.setForeground(textoNormal);
-    btnreservas.setBackground(fondoNormal);
-    btnreservas.setForeground(textoNormal);
-    btnsalidas.setBackground(fondoNormal);
-    btnsalidas.setForeground(textoNormal);
-    btnreportes.setBackground(fondoNormal);
-    btnreportes.setForeground(textoNormal);
+    private void configurarSesion() {
+        btnbitacora.setVisible(usuario == null || usuario.getRol().esAdmin());
+        if (servicios == null || usuario == null || !usuario.isActivo()) {
+            return;
+        }
+        setTitle("Gestión audiovisual - " + usuario.getNombre() + " | " + usuario.getRol());
+        setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent evento) {
+                cerrarSesion();
+            }
+        });
+    }
 
-    botonActivo.setBackground(new java.awt.Color(219, 234, 254));
-    botonActivo.setForeground(new java.awt.Color(30, 58, 138));
-}
-    
+    private void cerrarSesion() {
+        try {
+            if (!sesionCerrada) {
+                servicios.cerrarSesion(usuario);
+                sesionCerrada = true;
+            }
+            dispose();
+        } catch (RuntimeException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this, ex.getMessage(),
+                    "No se pudo cerrar la sesión", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
     private void mostrarPanel(javax.swing.JPanel p) {
         p.setSize(PanelContenido.getWidth(), PanelContenido.getHeight());
         p.setLocation(0, 0);

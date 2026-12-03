@@ -1,0 +1,17 @@
+# Archivos generados por Maven y Java
+/target/
+*.class
+
+# Configuracion local de NetBeans
+/nbproject/private/
+/nbactions-private.xml
+/nb-configuration.xml
+
+# Configuracion local de otros IDE
+/.idea/
+*.iml
+/.vscode/*
+!/.vscode/settings.json
+!/.vscode/tasks.json
+!/.vscode/launch.json
+!/.vscode/extensions.json

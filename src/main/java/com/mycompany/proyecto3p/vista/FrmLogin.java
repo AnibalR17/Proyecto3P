@@ -4,6 +4,11 @@
  */
 package com.mycompany.proyecto3p.vista;
 
+import com.ara.audiovisual.modelo.Usuario;
+import com.mycompany.proyecto3p.servicio.ServicioSql;
+import com.ara.audiovisual.ui.CambiarClaveDialogo;
+import java.util.Arrays;
+
 /**
  *
  * @author Admin
@@ -12,11 +17,20 @@ public class FrmLogin extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmLogin.class.getName());
 
+    private ServicioSql servicios;
+
     /**
      * Creates new form FrmLogin
      */
     public FrmLogin() {
+        this(null);
+    }
+
+    public FrmLogin(ServicioSql servicios) {
+        this.servicios = servicios;
         initComponents();
+        getRootPane().setDefaultButton(btningresar);
+        setLocationRelativeTo(null);
     }
 
     /**
@@ -130,12 +144,29 @@ public class FrmLogin extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btningresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btningresarActionPerformed
-        
-        FrmPrincipal menu = new FrmPrincipal();
-        menu.setVisible(true);
-        this.dispose();
-        
-        
+        char[] clave = txtpassword.getPassword();
+        try {
+            if (servicios == null) {
+                ServicioSql conexion = new ServicioSql();
+                conexion.inicializar();
+                servicios = conexion;
+            }
+            Usuario usuario = servicios.iniciarSesion(txtusuario.getText(), clave);
+            if (usuario.isDebeCambiarClave()
+                    && !CambiarClaveDialogo.mostrar(this, servicios, usuario, true)) {
+                servicios.cerrarSesion(usuario);
+                return;
+            }
+            new FrmPrincipal(servicios, usuario).setVisible(true);
+            dispose();
+        } catch (RuntimeException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this, ex.getMessage(),
+                    "No se pudo iniciar sesión", javax.swing.JOptionPane.WARNING_MESSAGE);
+            txtpassword.requestFocusInWindow();
+        } finally {
+            Arrays.fill(clave, '\0');
+            txtpassword.setText("");
+        }
     }//GEN-LAST:event_btningresarActionPerformed
 
     /**

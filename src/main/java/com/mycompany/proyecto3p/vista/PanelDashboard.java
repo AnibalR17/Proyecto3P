@@ -4,17 +4,43 @@
  */
 package com.mycompany.proyecto3p.vista;
 
+import com.ara.audiovisual.modelo.Usuario;
+import com.mycompany.proyecto3p.persistencia.GestionSql;
+import com.mycompany.proyecto3p.servicio.ServicioSql;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author Admin
  */
-public class PanelDashboard extends javax.swing.JPanel {
+public class PanelDashboard extends javax.swing.JPanel implements PanelActualizable {
+
+    private final GestionSql datos;
 
     /**
      * Creates new form PanelDashboard
      */
     public PanelDashboard() {
+        this(null,null);
+    }
+
+    public PanelDashboard(ServicioSql servicio,Usuario usuario) {
+        datos=servicio == null ? null : new GestionSql(servicio,usuario);
         initComponents();
+        tblproximoseventos.setModel(new DefaultTableModel(new String[]{"Evento","Fecha","Horario","Estado"},0) {
+            @Override public boolean isCellEditable(int fila,int columna) { return false; }
+        });
+        refrescar();
+    }
+
+    @Override public void refrescar() {
+        if (datos == null) return;
+        long[] total=datos.resumen();
+        var proximos=datos.proximos();
+        lbldisponibles.setText(Long.toString(total[0])); lblreservados.setText(Long.toString(total[1]));
+        lblnodisponibles.setText(Long.toString(total[2])); lbleventos.setText(Long.toString(total[3]));
+        DefaultTableModel modelo=(DefaultTableModel)tblproximoseventos.getModel(); modelo.setRowCount(0);
+        for (Object[] fila:proximos) modelo.addRow(fila);
     }
 
     /**
@@ -58,7 +84,7 @@ public class PanelDashboard extends javax.swing.JPanel {
 
         lbldisponibles.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lbldisponibles.setForeground(new java.awt.Color(29, 78, 216));
-        lbldisponibles.setText("1");
+        lbldisponibles.setText("0");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -92,7 +118,7 @@ public class PanelDashboard extends javax.swing.JPanel {
 
         lblreservados.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblreservados.setForeground(new java.awt.Color(178, 164, 0));
-        lblreservados.setText("1");
+        lblreservados.setText("0");
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -126,7 +152,7 @@ public class PanelDashboard extends javax.swing.JPanel {
 
         lblnodisponibles.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblnodisponibles.setForeground(new java.awt.Color(180, 83, 9));
-        lblnodisponibles.setText("1");
+        lblnodisponibles.setText("0");
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
@@ -160,7 +186,7 @@ public class PanelDashboard extends javax.swing.JPanel {
 
         lbleventos.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lbleventos.setForeground(new java.awt.Color(0, 100, 0));
-        lbleventos.setText("1");
+        lbleventos.setText("0");
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
@@ -190,23 +216,7 @@ public class PanelDashboard extends javax.swing.JPanel {
         jLabel3.setText("Proximos Eventos y Alertas");
 
         tblproximoseventos.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
-            },
+            new Object [0][0],
             new String [] {
                 "Evento", "Fecha", "Horario", "Estado"
             }

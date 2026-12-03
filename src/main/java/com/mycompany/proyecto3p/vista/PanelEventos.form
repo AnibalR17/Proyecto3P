@@ -29,10 +29,10 @@
                   <Component id="jLabel8" min="-2" max="-2" attributes="0"/>
                   <Component id="jLabel4" min="-2" max="-2" attributes="0"/>
                   <Component id="jLabel5" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="txtfechainicio" alignment="0" max="32767" attributes="0"/>
-                  <Component id="txtfechafin" alignment="0" max="32767" attributes="0"/>
-                  <Component id="txthorainicio" alignment="0" max="32767" attributes="0"/>
-                  <Component id="txthorafin" alignment="0" max="32767" attributes="0"/>
+                  <Component id="dtFechaInicio" alignment="0" max="32767" attributes="0"/>
+                  <Component id="dtFechaFin" alignment="0" max="32767" attributes="0"/>
+                  <Component id="spHoraInicio" alignment="0" max="32767" attributes="0"/>
+                  <Component id="spHoraFin" alignment="0" max="32767" attributes="0"/>
                   <Component id="txtnombreevento" min="-2" pref="190" max="-2" attributes="0"/>
               </Group>
               <EmptySpace min="-2" pref="65" max="-2" attributes="0"/>
@@ -90,7 +90,7 @@
                                   <Group type="102" alignment="1" attributes="0">
                                       <Component id="jLabel5" min="-2" max="-2" attributes="0"/>
                                       <EmptySpace max="-2" attributes="0"/>
-                                      <Component id="txtfechainicio" min="-2" max="-2" attributes="0"/>
+                                      <Component id="dtFechaInicio" min="-2" max="-2" attributes="0"/>
                                   </Group>
                                   <Group type="102" alignment="1" attributes="0">
                                       <Component id="jLabel6" min="-2" max="-2" attributes="0"/>
@@ -129,16 +129,16 @@
                           <Group type="102" attributes="0">
                               <Component id="jLabel8" min="-2" max="-2" attributes="0"/>
                               <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
-                              <Component id="txtfechafin" min="-2" max="-2" attributes="0"/>
+                              <Component id="dtFechaFin" min="-2" max="-2" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
                               <Component id="jLabel3" min="-2" max="-2" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
-                              <Component id="txthorainicio" min="-2" max="-2" attributes="0"/>
+                              <Component id="spHoraInicio" min="-2" max="-2" attributes="0"/>
                               <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
                               <Component id="jLabel7" min="-2" max="-2" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="3" attributes="0">
-                                  <Component id="txthorafin" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="spHoraFin" alignment="3" min="-2" max="-2" attributes="0"/>
                                   <Component id="cbestado" alignment="3" min="-2" max="-2" attributes="0"/>
                               </Group>
                           </Group>
@@ -179,8 +179,10 @@
         <Property name="text" type="java.lang.String" value="Hora Inicio"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JTextField" name="txthorafin">
+    <Component class="javax.swing.JSpinner" name="spHoraFin">
       <Properties>
+        <Property name="model" type="javax.swing.SpinnerModel" editor="org.netbeans.modules.form.editors2.SpinnerModelEditor"><SpinnerModel initial="now" stepSize="12" type="date"/></Property>
+        <Property name="editor" type="javax.swing.JComponent" editor="org.netbeans.modules.form.editors.SpinnerEditorEditor"><SpinnerEditor type="1" format="HH:mm"/></Property>
         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
           <Color blue="37" green="29" red="1f" type="rgb"/>
         </Property>
@@ -218,8 +220,9 @@
         <Property name="text" type="java.lang.String" value="Fecha Inicio"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JTextField" name="txtfechainicio">
+    <Component class="com.toedter.calendar.JDateChooser" name="dtFechaInicio">
       <Properties>
+        <Property name="dateFormatString" type="java.lang.String" value="dd/MM/yyyy"/>
         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
           <Color blue="37" green="29" red="1f" type="rgb"/>
         </Property>
@@ -236,8 +239,10 @@
         <Property name="text" type="java.lang.String" value="Hora Fin"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JTextField" name="txthorainicio">
+    <Component class="javax.swing.JSpinner" name="spHoraInicio">
       <Properties>
+        <Property name="model" type="javax.swing.SpinnerModel" editor="org.netbeans.modules.form.editors2.SpinnerModelEditor"><SpinnerModel initial="now" stepSize="12" type="date"/></Property>
+        <Property name="editor" type="javax.swing.JComponent" editor="org.netbeans.modules.form.editors.SpinnerEditorEditor"><SpinnerEditor type="1" format="HH:mm"/></Property>
         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
           <Color blue="37" green="29" red="1f" type="rgb"/>
         </Property>
@@ -254,8 +259,9 @@
         <Property name="text" type="java.lang.String" value="Fecha Fin"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JTextField" name="txtfechafin">
+    <Component class="com.toedter.calendar.JDateChooser" name="dtFechaFin">
       <Properties>
+        <Property name="dateFormatString" type="java.lang.String" value="dd/MM/yyyy"/>
         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
           <Color blue="37" green="29" red="1f" type="rgb"/>
         </Property>
@@ -349,11 +355,13 @@
     </Component>
     <Component class="javax.swing.JComboBox" name="cbestado">
       <Properties>
+        <Property name="toolTipText" type="java.lang.String" value="Confirme el evento despu&#xe9;s de asignar sus equipos en Reservas."/>
         <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-          <StringArray count="3">
+          <StringArray count="4">
             <StringItem index="0" value="Pendiente"/>
             <StringItem index="1" value="Confirmado"/>
             <StringItem index="2" value="Finalizado"/>
+            <StringItem index="3" value="Cancelado"/>
           </StringArray>
         </Property>
       </Properties>
@@ -373,6 +381,7 @@
           <Color blue="ff" green="ff" red="ff" type="rgb"/>
         </Property>
         <Property name="text" type="java.lang.String" value="Guardar"/>
+        <Property name="toolTipText" type="java.lang.String" value="Crea el evento y su reserva pendiente."/>
       </Properties>
     </Component>
     <Component class="javax.swing.JButton" name="btnmodificar">
@@ -387,6 +396,7 @@
           <Color blue="ff" green="ff" red="ff" type="rgb"/>
         </Property>
         <Property name="text" type="java.lang.String" value="Modificar"/>
+        <Property name="enabled" type="boolean" value="false"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JButton" name="btnlimpiar">
@@ -413,7 +423,7 @@
         <Component class="javax.swing.JTable" name="tbleventos">
           <Properties>
             <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
-              <Table columnCount="6" rowCount="9">
+              <Table columnCount="6" rowCount="0">
                 <Column editable="true" title="Nombre" type="java.lang.Object"/>
                 <Column editable="true" title="Fecha Inicio" type="java.lang.Object"/>
                 <Column editable="true" title="Fecha Fin" type="java.lang.Object"/>

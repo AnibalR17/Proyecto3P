@@ -4,17 +4,119 @@
  */
 package com.mycompany.proyecto3p.vista;
 
+import com.ara.audiovisual.modelo.Usuario;
+import com.mycompany.proyecto3p.persistencia.GestionSql;
+import com.mycompany.proyecto3p.persistencia.EquiposSql;
+import com.mycompany.proyecto3p.servicio.ServicioSql;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author Admin
  */
-public class PanelInventario extends javax.swing.JPanel {
+public class PanelInventario extends javax.swing.JPanel implements PanelActualizable {
+
+    private final GestionSql datos;
+    private final EquiposSql catalogo;
+    private final boolean puedeEscribir;
+    private List<GestionSql.Unidad> unidades = List.of();
+    private Integer unidadId;
 
     /**
      * Creates new form PanelInventario
      */
     public PanelInventario() {
+        this(null, null);
+    }
+
+    public PanelInventario(ServicioSql servicio, Usuario usuario) {
+        datos = servicio == null ? null : new GestionSql(servicio, usuario);
+        catalogo = servicio == null ? null : new EquiposSql(servicio,usuario);
+        puedeEscribir = usuario != null && usuario.getRol().puedeEscribir();
         initComponents();
+        tblinventario.setModel(new DefaultTableModel(new String[]{"Codigo", "Equipo", "Marca", "Modelo", "Estado", "Ubicacion"}, 0) {
+            @Override public boolean isCellEditable(int fila, int columna) { return false; }
+        });
+        txtcodigo.setEditable(false);
+        txtcodigo.setToolTipText("SQL Server asigna el código al guardar.");
+        cmbEquipo.setToolTipText("Seleccione un equipo registrado en el catálogo de Equipos.");
+        btnguardar.addActionListener(e -> guardar(false));
+        btnmodificar.addActionListener(e -> guardar(true));
+        btnlimpiar.addActionListener(e -> limpiar());
+        tblinventario.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        tblinventario.getSelectionModel().addListSelectionListener(e -> {
+            int fila = tblinventario.getSelectedRow();
+            if (e.getValueIsAdjusting()) return;
+            btnguardar.setEnabled(puedeEscribir && fila < 0);
+            btnmodificar.setEnabled(false);
+            if (fila < 0) {
+                cmbEquipo.setEnabled(puedeEscribir);cmbestado.removeItem("Reservado");cmbestado.setEnabled(puedeEscribir);
+                for (var campo:new javax.swing.JTextField[]{txtmarca,txtmodelo,txtubicacion,txtdetalles}) campo.setEnabled(puedeEscribir);
+                btnmodificar.setToolTipText(null);
+                return;
+            }
+            GestionSql.Unidad unidad = unidades.get(tblinventario.convertRowIndexToModel(fila));
+            boolean editable=puedeEscribir && !unidad.reservada();
+            btnmodificar.setEnabled(editable);
+            btnmodificar.setToolTipText(unidad.reservada() ? "Equipo reservado: cancele la reserva o registre la devolución para modificarlo." : null);
+            for (var campo:new javax.swing.JTextField[]{txtmarca,txtmodelo,txtubicacion,txtdetalles}) campo.setEnabled(editable);
+            cmbestado.setEnabled(editable);
+            unidadId = unidad.id();
+            txtcodigo.setText(unidad.codigo()); seleccionarEquipo(unidad.equipoId()); cmbEquipo.setEnabled(false);
+            txtmarca.setText(unidad.marca()); txtmodelo.setText(unidad.modelo());
+            txtubicacion.setText(unidad.ubicacion()); txtdetalles.setText(unidad.detalles());
+            cmbestado.removeItem("Reservado");
+            if (unidad.reservada() && "DISPONIBLE".equals(unidad.estado())) {
+                cmbestado.addItem("Reservado");cmbestado.setSelectedItem("Reservado");
+            } else cmbestado.setSelectedItem("NO_DISPONIBLE".equals(unidad.estado()) ? "No Disponible" : "Disponible");
+        });
+        limpiar();
+        refrescar();
+    }
+
+    @Override public void refrescar() {
+        if (datos == null) return;
+        var elegido=(EquiposSql.Equipo)cmbEquipo.getSelectedItem();
+        var equipos=catalogo.listarEquipos(false);
+        cmbEquipo.removeAllItems();
+        for(var equipo:equipos)if(equipo.activo() || (elegido!=null && equipo.id()==elegido.id()))cmbEquipo.addItem(equipo);
+        if(elegido!=null)seleccionarEquipo(elegido.id());
+        List<GestionSql.Unidad> actuales = datos.inventario();
+        DefaultTableModel modelo = (DefaultTableModel) tblinventario.getModel();
+        modelo.setRowCount(0);
+        unidades = actuales;
+        for (var unidad : unidades) modelo.addRow(new Object[]{unidad.codigo(), unidad.categoria(), unidad.marca(), unidad.modelo(), unidad.estadoVisible(), unidad.ubicacion()});
+    }
+
+    private void guardar(boolean modificar) {
+        if (datos == null) return;
+        if (modificar && unidadId == null) { JOptionPane.showMessageDialog(this,"Seleccione una unidad de la tabla."); return; }
+        try {
+            EquiposSql.Equipo equipo=(EquiposSql.Equipo)cmbEquipo.getSelectedItem();
+            if(equipo==null)throw new IllegalArgumentException("Registre y seleccione un equipo en el catálogo de Equipos.");
+            datos.guardarUnidad(modificar ? unidadId : null, equipo.id(), txtmarca.getText(), txtmodelo.getText(),
+                    "No Disponible".equals(cmbestado.getSelectedItem()) ? "NO_DISPONIBLE" : "DISPONIBLE", txtubicacion.getText(), txtdetalles.getText());
+            limpiar(); refrescar();
+        } catch (RuntimeException ex) { JOptionPane.showMessageDialog(this,ex.getMessage(),"Inventario",JOptionPane.WARNING_MESSAGE); }
+    }
+
+    private void limpiar() {
+        unidadId = null; tblinventario.clearSelection();
+        btnguardar.setEnabled(puedeEscribir);
+        btnmodificar.setEnabled(false);
+        btnmodificar.setToolTipText(null);
+        for (var campo : new javax.swing.JTextField[]{txtcodigo,txtmarca,txtmodelo,txtubicacion,txtdetalles}) campo.setText("");
+        for (var campo : new javax.swing.JTextField[]{txtmarca,txtmodelo,txtubicacion,txtdetalles}) campo.setEnabled(puedeEscribir);
+        cmbestado.removeItem("Reservado");cmbestado.setEnabled(puedeEscribir);
+        cmbestado.setSelectedIndex(0);
+        cmbEquipo.setEnabled(puedeEscribir);if(cmbEquipo.getItemCount()>0)cmbEquipo.setSelectedIndex(0);
+    }
+
+    private void seleccionarEquipo(int id) {
+        for(int i=0;i<cmbEquipo.getItemCount();i++)if(cmbEquipo.getItemAt(i).id()==id){cmbEquipo.setSelectedIndex(i);return;}
+        if(catalogo!=null)for(var equipo:catalogo.listarEquipos(false))if(equipo.id()==id){cmbEquipo.addItem(equipo);cmbEquipo.setSelectedItem(equipo);break;}
     }
 
     /**
@@ -31,7 +133,7 @@ public class PanelInventario extends javax.swing.JPanel {
         jLabel2 = new javax.swing.JLabel();
         txtcodigo = new javax.swing.JTextField();
         jLabel3 = new javax.swing.JLabel();
-        txtnombre = new javax.swing.JTextField();
+        cmbEquipo = new javax.swing.JComboBox<>();
         txtmarca = new javax.swing.JTextField();
         jLabel4 = new javax.swing.JLabel();
         txtmodelo = new javax.swing.JTextField();
@@ -66,9 +168,9 @@ public class PanelInventario extends javax.swing.JPanel {
 
         jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(71, 85, 105));
-        jLabel3.setText("Nombre");
+        jLabel3.setText("Equipo");
 
-        txtnombre.setForeground(new java.awt.Color(31, 41, 55));
+        cmbEquipo.setForeground(new java.awt.Color(31, 41, 55));
 
         txtmarca.setForeground(new java.awt.Color(31, 41, 55));
 
@@ -98,7 +200,8 @@ public class PanelInventario extends javax.swing.JPanel {
 
         txtdetalles.setForeground(new java.awt.Color(31, 41, 55));
 
-        cmbestado.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Disponible", "Reservado", "No Disponible" }));
+        cmbestado.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Disponible", "No Disponible" }));
+        cmbestado.setToolTipText("Los equipos reservados se liberan al cancelar la reserva o registrar la devolución.");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -122,7 +225,7 @@ public class PanelInventario extends javax.swing.JPanel {
                         .addGap(18, 18, 18)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(txtmarca, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtnombre, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                            .addComponent(cmbEquipo, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addGap(62, 62, 62)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel7)
@@ -160,7 +263,7 @@ public class PanelInventario extends javax.swing.JPanel {
                         .addGap(18, 18, 18)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel3)
-                            .addComponent(txtnombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(cmbEquipo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(txtmarca, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -186,21 +289,12 @@ public class PanelInventario extends javax.swing.JPanel {
         btnmodificar.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnmodificar.setForeground(new java.awt.Color(255, 255, 255));
         btnmodificar.setText("Modificar");
+        btnmodificar.setEnabled(false);
 
         tblinventario.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null}
-            },
+            new Object [0][0],
             new String [] {
-                "Codigo", "Nombre", "Marca", "Modelo", "Estado", "Ubicacion"
+                "Codigo", "Equipo", "Marca", "Modelo", "Estado", "Ubicacion"
             }
         ));
         jScrollPane1.setViewportView(tblinventario);
@@ -271,7 +365,7 @@ public class PanelInventario extends javax.swing.JPanel {
     private javax.swing.JTextField txtdetalles;
     private javax.swing.JTextField txtmarca;
     private javax.swing.JTextField txtmodelo;
-    private javax.swing.JTextField txtnombre;
+    private javax.swing.JComboBox<com.mycompany.proyecto3p.persistencia.EquiposSql.Equipo> cmbEquipo;
     private javax.swing.JTextField txtubicacion;
     // End of variables declaration//GEN-END:variables
 }

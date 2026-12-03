@@ -4,17 +4,90 @@
  */
 package com.mycompany.proyecto3p.vista;
 
+import com.ara.audiovisual.modelo.Usuario;
+import com.mycompany.proyecto3p.persistencia.GestionSql;
+import com.mycompany.proyecto3p.servicio.ServicioSql;
+import java.time.*;
+import java.time.format.*;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author Admin
  */
-public class PanelEventos extends javax.swing.JPanel {
+public class PanelEventos extends javax.swing.JPanel implements PanelActualizable {
+
+    private final GestionSql datos;
+    private final boolean puedeEscribir;
+    private List<GestionSql.Evento> eventos = List.of();
+    private Integer eventoId;
+    private static final DateTimeFormatter HORA = DateTimeFormatter.ofPattern("HH:mm");
 
     /**
      * Creates new form PanelEventos
      */
     public PanelEventos() {
+        this(null, null);
+    }
+
+    public PanelEventos(ServicioSql servicio, Usuario usuario) {
+        datos = servicio == null ? null : new GestionSql(servicio, usuario);
+        puedeEscribir = usuario != null && usuario.getRol().puedeEscribir();
         initComponents();
+        tbleventos.setModel(new DefaultTableModel(new String[]{"Nombre","Fecha Inicio","Fecha Fin","Horario","Lugar","Estado"},0) {
+            @Override public boolean isCellEditable(int fila,int columna) { return false; }
+        });
+        FechasUI.configurar(dtFechaInicio);FechasUI.configurar(dtFechaFin);
+        FechasUI.configurarHora(spHoraInicio);FechasUI.configurarHora(spHoraFin);
+        btnguardar.addActionListener(e -> guardar(false));
+        btnmodificar.addActionListener(e -> guardar(true));
+        btnlimpiar.addActionListener(e -> limpiar());
+        tbleventos.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        tbleventos.getSelectionModel().addListSelectionListener(e -> {
+            int fila = tbleventos.getSelectedRow();
+            if (e.getValueIsAdjusting()) return;
+            btnguardar.setEnabled(puedeEscribir && fila < 0);
+            btnmodificar.setEnabled(puedeEscribir && fila >= 0);
+            if (fila < 0) return;
+            var evento = eventos.get(tbleventos.convertRowIndexToModel(fila)); eventoId = evento.id();
+            txtnombreevento.setText(evento.nombre()); dtFechaInicio.setDate(FechasUI.fecha(evento.inicio().toLocalDate()));
+            dtFechaFin.setDate(FechasUI.fecha(evento.fin().toLocalDate())); FechasUI.ponerHora(spHoraInicio,evento.inicio().toLocalTime()); FechasUI.ponerHora(spHoraFin,evento.fin().toLocalTime());
+            txtlugar.setText(evento.lugar()); txtresponsable.setText(evento.responsable()); txtsolicitante.setText(evento.solicitante());
+            txtareasolicitante.setText(evento.area()); txtdescripcion.setText(evento.descripcion());
+            String estado=evento.estado().substring(0,1)+evento.estado().substring(1).toLowerCase(java.util.Locale.ROOT); cbestado.setSelectedItem(estado);
+        });
+        btnguardar.setEnabled(puedeEscribir);
+        refrescar();
+    }
+
+    @Override public void refrescar() {
+        if (datos == null) return;
+        var actuales = datos.eventos();
+        DefaultTableModel modelo=(DefaultTableModel)tbleventos.getModel(); modelo.setRowCount(0); eventos=actuales;
+        for (var evento:eventos) modelo.addRow(new Object[]{evento.nombre(),evento.inicio().toLocalDate(),evento.fin().toLocalDate(),evento.inicio().format(HORA)+" - "+evento.fin().format(HORA),evento.lugar(),evento.estado()});
+    }
+
+    private void guardar(boolean modificar) {
+        if (datos == null) return;
+        if (modificar && eventoId == null) { JOptionPane.showMessageDialog(this,"Seleccione un evento de la tabla."); return; }
+        try {
+            LocalDateTime inicio=FechasUI.combinar(dtFechaInicio,spHoraInicio);
+            LocalDateTime fin=FechasUI.combinar(dtFechaFin,spHoraFin);
+            var evento=new GestionSql.Evento(0,txtnombreevento.getText(),inicio,fin,txtlugar.getText(),txtresponsable.getText(),txtsolicitante.getText(),txtareasolicitante.getText(),txtdescripcion.getText(),cbestado.getSelectedItem().toString().toUpperCase(java.util.Locale.ROOT));
+            datos.guardarEvento(modificar?eventoId:null,evento); limpiar(); refrescar();
+        } catch (DateTimeException ex) { JOptionPane.showMessageDialog(this,"Seleccione fechas y horas válidas en los controles.","Eventos",JOptionPane.WARNING_MESSAGE); }
+        catch (RuntimeException ex) { JOptionPane.showMessageDialog(this,ex.getMessage(),"Eventos",JOptionPane.WARNING_MESSAGE); }
+    }
+
+    private void limpiar() {
+        eventoId=null; tbleventos.clearSelection();
+        btnguardar.setEnabled(puedeEscribir);
+        btnmodificar.setEnabled(false);
+        for (var campo:new javax.swing.JTextField[]{txtnombreevento,txtlugar,txtresponsable,txtsolicitante,txtareasolicitante,txtdescripcion}) campo.setText("");
+        cbestado.setSelectedIndex(0);
+        dtFechaInicio.setDate(null);dtFechaFin.setDate(null);FechasUI.ponerHora(spHoraInicio,LocalTime.MIDNIGHT);FechasUI.ponerHora(spHoraFin,LocalTime.MIDNIGHT);
     }
 
     /**
@@ -28,15 +101,21 @@ public class PanelEventos extends javax.swing.JPanel {
 
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
-        txthorafin = new javax.swing.JTextField();
+        spHoraFin = new javax.swing.JSpinner();
+        spHoraFin.setModel(new javax.swing.SpinnerDateModel());
+        spHoraFin.setEditor(new javax.swing.JSpinner.DateEditor(spHoraFin, "HH:mm"));
         jLabel4 = new javax.swing.JLabel();
         txtnombreevento = new javax.swing.JTextField();
         jLabel5 = new javax.swing.JLabel();
-        txtfechainicio = new javax.swing.JTextField();
+        dtFechaInicio = new com.toedter.calendar.JDateChooser();
+        dtFechaInicio.setDateFormatString("dd/MM/yyyy");
         jLabel7 = new javax.swing.JLabel();
-        txthorainicio = new javax.swing.JTextField();
+        spHoraInicio = new javax.swing.JSpinner();
+        spHoraInicio.setModel(new javax.swing.SpinnerDateModel());
+        spHoraInicio.setEditor(new javax.swing.JSpinner.DateEditor(spHoraInicio, "HH:mm"));
         jLabel8 = new javax.swing.JLabel();
-        txtfechafin = new javax.swing.JTextField();
+        dtFechaFin = new com.toedter.calendar.JDateChooser();
+        dtFechaFin.setDateFormatString("dd/MM/yyyy");
         jLabel6 = new javax.swing.JLabel();
         txtresponsable = new javax.swing.JTextField();
         jLabel9 = new javax.swing.JLabel();
@@ -64,7 +143,7 @@ public class PanelEventos extends javax.swing.JPanel {
         jLabel3.setForeground(new java.awt.Color(71, 85, 105));
         jLabel3.setText("Hora Inicio");
 
-        txthorafin.setForeground(new java.awt.Color(31, 41, 55));
+        spHoraFin.setForeground(new java.awt.Color(31, 41, 55));
 
         jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(71, 85, 105));
@@ -77,19 +156,19 @@ public class PanelEventos extends javax.swing.JPanel {
         jLabel5.setForeground(new java.awt.Color(71, 85, 105));
         jLabel5.setText("Fecha Inicio");
 
-        txtfechainicio.setForeground(new java.awt.Color(31, 41, 55));
+        dtFechaInicio.setForeground(new java.awt.Color(31, 41, 55));
 
         jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(71, 85, 105));
         jLabel7.setText("Hora Fin");
 
-        txthorainicio.setForeground(new java.awt.Color(31, 41, 55));
+        spHoraInicio.setForeground(new java.awt.Color(31, 41, 55));
 
         jLabel8.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel8.setForeground(new java.awt.Color(71, 85, 105));
         jLabel8.setText("Fecha Fin");
 
-        txtfechafin.setForeground(new java.awt.Color(31, 41, 55));
+        dtFechaFin.setForeground(new java.awt.Color(31, 41, 55));
 
         jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel6.setForeground(new java.awt.Color(71, 85, 105));
@@ -120,17 +199,20 @@ public class PanelEventos extends javax.swing.JPanel {
         txtlugar.setForeground(new java.awt.Color(31, 41, 55));
         txtlugar.addActionListener(this::txtlugarActionPerformed);
 
-        cbestado.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Pendiente", "Confirmado", "Finalizado" }));
+        cbestado.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Pendiente", "Confirmado", "Finalizado", "Cancelado" }));
+        cbestado.setToolTipText("Confirme el evento después de asignar sus equipos en Reservas.");
 
         btnguardar.setBackground(new java.awt.Color(29, 78, 216));
         btnguardar.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnguardar.setForeground(new java.awt.Color(255, 255, 255));
         btnguardar.setText("Guardar");
+        btnguardar.setToolTipText("Crea el evento y su reserva pendiente.");
 
         btnmodificar.setBackground(new java.awt.Color(29, 78, 216));
         btnmodificar.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnmodificar.setForeground(new java.awt.Color(255, 255, 255));
         btnmodificar.setText("Modificar");
+        btnmodificar.setEnabled(false);
 
         btnlimpiar.setBackground(new java.awt.Color(29, 78, 216));
         btnlimpiar.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
@@ -138,17 +220,7 @@ public class PanelEventos extends javax.swing.JPanel {
         btnlimpiar.setText("Limpiar");
 
         tbleventos.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null}
-            },
+            new Object [0][0],
             new String [] {
                 "Nombre", "Fecha Inicio", "Fecha Fin", "Horario", "Lugar", "Estado"
             }
@@ -173,10 +245,10 @@ public class PanelEventos extends javax.swing.JPanel {
                     .addComponent(jLabel8)
                     .addComponent(jLabel4)
                     .addComponent(jLabel5)
-                    .addComponent(txtfechainicio)
-                    .addComponent(txtfechafin)
-                    .addComponent(txthorainicio)
-                    .addComponent(txthorafin)
+                    .addComponent(dtFechaInicio)
+                    .addComponent(dtFechaFin)
+                    .addComponent(spHoraInicio)
+                    .addComponent(spHoraFin)
                     .addComponent(txtnombreevento, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(65, 65, 65)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -226,7 +298,7 @@ public class PanelEventos extends javax.swing.JPanel {
                                     .addGroup(layout.createSequentialGroup()
                                         .addComponent(jLabel5)
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                        .addComponent(txtfechainicio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addComponent(dtFechaInicio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                                     .addGroup(layout.createSequentialGroup()
                                         .addComponent(jLabel6)
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -256,16 +328,16 @@ public class PanelEventos extends javax.swing.JPanel {
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(jLabel8)
                                 .addGap(8, 8, 8)
-                                .addComponent(txtfechafin, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(dtFechaFin, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(jLabel3)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(txthorainicio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(spHoraInicio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(8, 8, 8)
                                 .addComponent(jLabel7)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                    .addComponent(txthorafin, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(spHoraFin, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(cbestado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))))
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(jLabel12)
@@ -309,10 +381,10 @@ public class PanelEventos extends javax.swing.JPanel {
     private javax.swing.JTable tbleventos;
     private javax.swing.JTextField txtareasolicitante;
     private javax.swing.JTextField txtdescripcion;
-    private javax.swing.JTextField txtfechafin;
-    private javax.swing.JTextField txtfechainicio;
-    private javax.swing.JTextField txthorafin;
-    private javax.swing.JTextField txthorainicio;
+    private com.toedter.calendar.JDateChooser dtFechaFin;
+    private com.toedter.calendar.JDateChooser dtFechaInicio;
+    private javax.swing.JSpinner spHoraFin;
+    private javax.swing.JSpinner spHoraInicio;
     private javax.swing.JTextField txtlugar;
     private javax.swing.JTextField txtnombreevento;
     private javax.swing.JTextField txtresponsable;
