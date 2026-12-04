@@ -56,7 +56,7 @@ final class Util {
         JOptionPane.showMessageDialog(padre, msg, "No se pudo completar", JOptionPane.WARNING_MESSAGE);
     }
 
-    /** Muestra un formulario con etiquetas y campos; devuelve true si el usuario aceptó. */
+    
     static boolean formulario(Component padre, String titulo, String[] etiquetas, JComponent[] campos) {
         JPanel p = new JPanel(new GridBagLayout());
         GridBagConstraints c = new GridBagConstraints();

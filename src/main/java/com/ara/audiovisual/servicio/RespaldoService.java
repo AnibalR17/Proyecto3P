@@ -13,7 +13,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
-/** Respaldo manual: el administrador genera un .zip con todos los datos cuando lo decide. */
+
 public class RespaldoService {
     private static final DateTimeFormatter SELLO = DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss");
     private final Repositorio repo;

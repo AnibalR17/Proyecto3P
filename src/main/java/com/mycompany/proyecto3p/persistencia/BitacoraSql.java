@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Objects;
 import static com.mycompany.proyecto3p.servicio.ServicioSql.*;
 
-/** Consulta de la bitácora existente. Los registros no se modifican ni se eliminan. */
+
 public class BitacoraSql {
     public static final int LIMITE = 500;
     private final ServicioSql servicio;
@@ -24,7 +24,6 @@ public class BitacoraSql {
 
     public List<Registro> registros() {
         return servicio.consultar(usuario, conexion -> {
-            // Se verifica el rol actual en SQL, además de ocultar el botón en la interfaz.
             if (listar(conexion, "SELECT id FROM dbo.usuario WHERE id=? AND activo=1 AND rol='ADMIN'",
                     fila -> fila.getInt(1), usuario.getId()).isEmpty()) {
                 throw new IllegalStateException("Solo el administrador puede consultar la bitácora.");

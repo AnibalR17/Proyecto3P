@@ -10,7 +10,7 @@ import javax.swing.JFileChooser;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-/** Solo visible para el administrador: respaldo manual de toda la información. */
+
 public class RespaldoPanel extends PanelBase {
     private static final long serialVersionUID = 1L;
 
@@ -40,9 +40,7 @@ public class RespaldoPanel extends PanelBase {
     }
 
     @Override
-    public void refrescar() {
-        // Sin datos que recargar.
-    }
+    public void refrescar() {}
 
     private void respaldar() {
         JFileChooser selector = new JFileChooser();

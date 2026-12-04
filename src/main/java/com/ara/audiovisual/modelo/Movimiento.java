@@ -3,7 +3,6 @@ package com.ara.audiovisual.modelo;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
-/** Salida o devolución de un equipo, siempre ligada a un técnico. */
 public class Movimiento implements Serializable {
     private static final long serialVersionUID = 1L;
 
@@ -20,7 +19,6 @@ public class Movimiento implements Serializable {
     private final long salidaRelacionada;
     private final String registradoPor;
     private final LocalDateTime fechaHora = LocalDateTime.now();
-    /** Solo para salidas: true cuando ya fue devuelto. */
     private boolean cerrada;
 
     public Movimiento(long id, TipoMovimiento tipo, Equipo equipo, Usuario tecnico, String responsable,

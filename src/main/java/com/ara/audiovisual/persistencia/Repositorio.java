@@ -12,10 +12,7 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.function.Function;
 
-/**
- * Guarda y carga {@link Datos} en un archivo local. Todas las operaciones están
- * sincronizadas y cada escritura se guarda de forma atómica (archivo temporal + renombrado).
- */
+
 public class Repositorio {
     private static final String FILTRO =
             "com.ara.audiovisual.**;java.util.*;java.time.*;java.lang.*;!*";
@@ -36,7 +33,7 @@ public class Repositorio {
         return consulta.apply(datos);
     }
 
-    /** Ejecuta un cambio y lo guarda. Si el cambio lanza una excepción, no se guarda nada. */
+    
     public synchronized <T> T escribir(Function<Datos, T> cambio) {
         T resultado = cambio.apply(datos);
         guardar();

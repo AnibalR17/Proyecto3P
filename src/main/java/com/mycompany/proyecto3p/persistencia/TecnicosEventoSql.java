@@ -7,7 +7,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import static com.mycompany.proyecto3p.servicio.ServicioSql.*;
 
-/** Equipo técnico del evento, compartido por eventos, informes y movimientos. */
+
 final class TecnicosEventoSql {
     private TecnicosEventoSql() {}
 
@@ -44,7 +44,6 @@ final class TecnicosEventoSql {
                 if (listar(conexion, "SELECT id FROM dbo.tecnico WITH (UPDLOCK,HOLDLOCK) WHERE id=? AND activo=1",
                         f -> f.getInt(1), tecnicoId).isEmpty())
                     throw new IllegalArgumentException("Solo se pueden agregar técnicos activos al evento.");
-                // El bloqueo del técnico dura toda la transacción y serializa las asignaciones concurrentes.
                 exigirDisponible(conexion, eventoId, tecnicoId);
                 ejecutar(conexion, "INSERT dbo.evento_tecnico(evento_id,tecnico_id) VALUES(?,?)", eventoId, tecnicoId);
             }

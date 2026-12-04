@@ -11,10 +11,8 @@ import javax.swing.JPasswordField;
 public final class CambiarClaveDialogo {
     private CambiarClaveDialogo() { }
 
-    /**
-     * Pide la contraseña actual y la nueva. Si es obligatorio, repite hasta que se cambie
-     * o el usuario cancele. Devuelve true si la contraseña quedó cambiada.
-     */
+   
+    
     public static boolean mostrar(Component padre, Servicios s, Usuario usuario, boolean obligatorio) {
         return mostrar(padre, (actual, nueva) -> s.auth.cambiarClave(usuario, actual, nueva), obligatorio);
     }

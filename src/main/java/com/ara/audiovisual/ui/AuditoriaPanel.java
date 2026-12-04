@@ -11,7 +11,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.table.DefaultTableModel;
 
-/** Solo visible para el administrador: quién hizo qué (escrituras y consultas). */
+
 public class AuditoriaPanel extends PanelBase {
     private static final long serialVersionUID = 1L;
 

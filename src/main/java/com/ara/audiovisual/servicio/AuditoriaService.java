@@ -10,10 +10,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/**
- * Registro de quién hizo qué: escrituras, consultas, inicios de sesión y respaldos.
- * Los registros solo se agregan; no hay operación para modificarlos ni borrarlos.
- */
+
 public class AuditoriaService {
     private final Repositorio repo;
 
@@ -21,12 +18,12 @@ public class AuditoriaService {
         this.repo = repo;
     }
 
-    /** Agrega un registro dentro de una escritura en curso (se guarda junto con el cambio). */
+    
     static void anotar(Datos d, String usuario, TipoAccion tipo, String detalle) {
         d.auditoria.add(new RegistroAuditoria(d.nuevoId(), LocalDateTime.now(), usuario, tipo, detalle));
     }
 
-    /** Registra una consulta de lectura. */
+    
     void consulta(Usuario actor, String detalle) {
         repo.escribir(d -> {
             anotar(d, actor.getUsername(), TipoAccion.CONSULTA, detalle);
@@ -34,7 +31,7 @@ public class AuditoriaService {
         });
     }
 
-    /** Solo el administrador puede ver la auditoría; ver la auditoría también queda registrado. */
+    
     public List<RegistroAuditoria> listar(Usuario actor) {
         Permisos.exigirAdmin(actor);
         return repo.escribir(d -> {

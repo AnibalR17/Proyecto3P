@@ -81,7 +81,7 @@ public class EquiposPanel extends PanelBase {
         }
     }
 
-    /** Si base es null se registra un equipo nuevo; si no, se modifica el indicado. */
+    
     private void editar(Equipo base) {
         boolean nuevo = base == null;
         JTextField codigo = new JTextField(nuevo ? "" : base.getCodigo(), 20);

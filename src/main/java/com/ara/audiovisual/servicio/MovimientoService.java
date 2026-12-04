@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/** Salidas y devoluciones de equipos; cada una queda ligada a un técnico. */
+
 public class MovimientoService {
     private final Repositorio repo;
     private final AuditoriaService auditoria;
@@ -31,7 +31,7 @@ public class MovimientoService {
         });
     }
 
-    /** Salidas que aún no se han devuelto. Uso interno del formulario de devolución. */
+    
     public List<Movimiento> salidasAbiertas(Usuario actor) {
         Permisos.exigirActivo(actor);
         return repo.leer(d -> d.movimientos.stream()
@@ -63,7 +63,7 @@ public class MovimientoService {
         });
     }
 
-    /** Registra la devolución de una salida abierta. Si vuelve dañado, el equipo pasa a Mantenimiento. */
+    
     public Movimiento registrarDevolucion(Usuario actor, long salidaId, long tecnicoId, boolean danado,
                                           String observaciones) {
         Permisos.exigirEscritura(actor);

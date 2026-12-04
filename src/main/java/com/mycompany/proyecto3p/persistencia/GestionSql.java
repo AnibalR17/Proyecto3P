@@ -7,7 +7,6 @@ import java.time.LocalDateTime;
 import java.util.List;
 import static com.mycompany.proyecto3p.servicio.ServicioSql.*;
 
-/** Consultas y escrituras de los formularios originales de inventario y eventos. */
 public class GestionSql {
     private final ServicioSql servicio;
     private final Usuario usuario;

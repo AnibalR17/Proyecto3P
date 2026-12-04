@@ -12,8 +12,6 @@ public class ClaseConexion {
         try {
             String url = "jdbc:sqlserver://localhost:1433;databaseName=ara_inventario;encrypt=true;trustServerCertificate=true;loginTimeout=5";
 
-            // Vacíos: autenticación de Windows. Para autenticación SQL,
-            // escribir aquí el usuario y la contraseña de SQL Server.
             String user = "";
             String password = "";
 

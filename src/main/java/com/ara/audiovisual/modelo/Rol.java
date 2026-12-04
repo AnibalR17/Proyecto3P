@@ -1,6 +1,5 @@
 package com.ara.audiovisual.modelo;
 
-/** Roles definidos en el documento: Lector, Editor y Administrador. */
 public enum Rol {
     LECTOR("Lector", false, false),
     EDITOR("Editor", true, false),

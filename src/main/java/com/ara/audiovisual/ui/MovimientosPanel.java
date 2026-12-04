@@ -121,7 +121,7 @@ public class MovimientosPanel extends PanelBase {
         }
     }
 
-    /** Texto que se muestra para cada salida pendiente en el combo. */
+    
     private static final class Etiqueta {
         final Movimiento salida;
 

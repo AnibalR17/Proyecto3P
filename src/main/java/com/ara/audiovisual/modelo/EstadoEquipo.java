@@ -4,7 +4,6 @@ public enum EstadoEquipo {
     DISPONIBLE("Disponible"),
     RESERVADO("Reservado"),
     MANTENIMIENTO("Mantenimiento"),
-    /** Se asigna solo al registrar una salida; vuelve al registrar la devolución. */
     PRESTADO("Prestado");
 
     private final String etiqueta;

@@ -142,6 +142,7 @@ public class PanelEventos extends javax.swing.JPanel implements PanelActualizabl
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+
         jLabel2 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
@@ -170,241 +171,337 @@ public class PanelEventos extends javax.swing.JPanel implements PanelActualizabl
         cbestado = new javax.swing.JComboBox<>();
         spMargenAntes = new javax.swing.JSpinner();
         spMargenDespues = new javax.swing.JSpinner();
-        txtdescripcion = new javax.swing.JTextArea();
         spDescripcion = new javax.swing.JScrollPane();
+        txtdescripcion = new javax.swing.JTextArea();
         cmbTecnico = new javax.swing.JComboBox<>();
         btnAgregarTecnico = new javax.swing.JButton();
         btnQuitarTecnico = new javax.swing.JButton();
-        tblTecnicos = new javax.swing.JTable();
         spTecnicos = new javax.swing.JScrollPane();
+        tblTecnicos = new javax.swing.JTable();
         btnguardar = new javax.swing.JButton();
         btnmodificar = new javax.swing.JButton();
         btnlimpiar = new javax.swing.JButton();
-        tbleventos = new javax.swing.JTable();
         jScrollPane1 = new javax.swing.JScrollPane();
+        tbleventos = new javax.swing.JTable();
 
         setBackground(new java.awt.Color(244, 247, 251));
+
         jLabel2.setText("Gestión de Eventos");
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 24));
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(31, 41, 55));
-        jLabel2.setHorizontalAlignment(0);
+        jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+
         jLabel4.setText("Nombre del evento");
-        jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 12));
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(31, 41, 55));
+
         jLabel6.setText("Responsable");
-        jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 12));
+        jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel6.setForeground(new java.awt.Color(31, 41, 55));
+
         jLabel10.setText("Solicitante");
-        jLabel10.setFont(new java.awt.Font("Segoe UI", 1, 12));
+        jLabel10.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel10.setForeground(new java.awt.Color(31, 41, 55));
+
         jLabel13.setText("Área solicitante");
-        jLabel13.setFont(new java.awt.Font("Segoe UI", 1, 12));
+        jLabel13.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel13.setForeground(new java.awt.Color(31, 41, 55));
+
         jLabel5.setText("Fecha de inicio");
-        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 12));
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel5.setForeground(new java.awt.Color(31, 41, 55));
+
         jLabel3.setText("Hora de inicio");
-        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 12));
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(31, 41, 55));
+
         jLabel8.setText("Fecha de fin");
-        jLabel8.setFont(new java.awt.Font("Segoe UI", 1, 12));
+        jLabel8.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel8.setForeground(new java.awt.Color(31, 41, 55));
+
         jLabel7.setText("Hora de fin");
-        jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 12));
+        jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(31, 41, 55));
+
         jLabel12.setText("Lugar");
-        jLabel12.setFont(new java.awt.Font("Segoe UI", 1, 12));
+        jLabel12.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel12.setForeground(new java.awt.Color(31, 41, 55));
+
         jLabel11.setText("Estado");
-        jLabel11.setFont(new java.awt.Font("Segoe UI", 1, 12));
+        jLabel11.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel11.setForeground(new java.awt.Color(31, 41, 55));
+
         lblMargenAntes.setText("Antes (min)");
-        lblMargenAntes.setFont(new java.awt.Font("Segoe UI", 1, 12));
+        lblMargenAntes.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         lblMargenAntes.setForeground(new java.awt.Color(31, 41, 55));
+
         lblMargenDespues.setText("Después (min)");
-        lblMargenDespues.setFont(new java.awt.Font("Segoe UI", 1, 12));
+        lblMargenDespues.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         lblMargenDespues.setForeground(new java.awt.Color(31, 41, 55));
+
         jLabel9.setText("Descripción");
-        jLabel9.setFont(new java.awt.Font("Segoe UI", 1, 12));
+        jLabel9.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel9.setForeground(new java.awt.Color(31, 41, 55));
+
         lblTecnicos.setText("Técnicos del evento");
-        lblTecnicos.setFont(new java.awt.Font("Segoe UI", 1, 12));
+        lblTecnicos.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         lblTecnicos.setForeground(new java.awt.Color(31, 41, 55));
+
         lblMargenes.setText("Antes: montaje/transporte. Después: desmontaje/transporte.");
-        lblMargenes.setFont(new java.awt.Font("Segoe UI", 1, 12));
+        lblMargenes.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         lblMargenes.setForeground(new java.awt.Color(31, 41, 55));
+
         dtFechaInicio.setDateFormatString("dd/MM/yyyy");
+
         dtFechaFin.setDateFormatString("dd/MM/yyyy");
-        spHoraInicio.setModel(new javax.swing.SpinnerDateModel());
+
+        spHoraInicio.setModel(new javax.swing.SpinnerDateModel(new java.util.Date(), null, null, java.util.Calendar.MINUTE));
         spHoraInicio.setEditor(new javax.swing.JSpinner.DateEditor(spHoraInicio, "HH:mm"));
-        spHoraFin.setModel(new javax.swing.SpinnerDateModel());
+
+        spHoraFin.setModel(new javax.swing.SpinnerDateModel(new java.util.Date(), null, null, java.util.Calendar.MINUTE));
         spHoraFin.setEditor(new javax.swing.JSpinner.DateEditor(spHoraFin, "HH:mm"));
-        cbestado.setModel(new javax.swing.DefaultComboBoxModel<>(new String[]{"Pendiente", "Confirmado", "Finalizado", "Cancelado"}));
-        spMargenAntes.setModel(new javax.swing.SpinnerNumberModel(0, 0, Integer.MAX_VALUE, 15));
-        spMargenDespues.setModel(new javax.swing.SpinnerNumberModel(0, 0, Integer.MAX_VALUE, 15));
-        txtdescripcion.setEditable(true);
+
+        cbestado.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Pendiente", "Confirmado", "Finalizado", "Cancelado" }));
+
+        spMargenAntes.setModel(new javax.swing.SpinnerNumberModel(0, 0, 60, 15));
+
+        spMargenDespues.setModel(new javax.swing.SpinnerNumberModel(0, 0, 2147483647, 15));
+
         txtdescripcion.setColumns(20);
         txtdescripcion.setRows(4);
         txtdescripcion.setLineWrap(true);
         txtdescripcion.setWrapStyleWord(true);
         spDescripcion.setViewportView(txtdescripcion);
+
         btnAgregarTecnico.setText("Agregar");
-        btnAgregarTecnico.setFont(new java.awt.Font("Segoe UI", 1, 12));
+        btnAgregarTecnico.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnAgregarTecnico.setBackground(new java.awt.Color(29, 78, 216));
         btnAgregarTecnico.setForeground(new java.awt.Color(255, 255, 255));
         btnAgregarTecnico.addActionListener(this::btnAgregarTecnicoActionPerformed);
+
         btnQuitarTecnico.setText("Quitar");
-        btnQuitarTecnico.setFont(new java.awt.Font("Segoe UI", 1, 12));
+        btnQuitarTecnico.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnQuitarTecnico.setBackground(new java.awt.Color(29, 78, 216));
         btnQuitarTecnico.setForeground(new java.awt.Color(255, 255, 255));
         btnQuitarTecnico.addActionListener(this::btnQuitarTecnicoActionPerformed);
-        tblTecnicos.setModel(new javax.swing.table.DefaultTableModel(new Object[0][0], new String[]{"ID", "Técnico", "Estado"}) {
-            Class[] types = new Class[]{java.lang.Integer.class, java.lang.String.class, java.lang.String.class};
-            boolean[] canEdit = new boolean[]{false, false, false};
-            @Override public Class getColumnClass(int columnIndex) { return types[columnIndex]; }
-            @Override public boolean isCellEditable(int rowIndex, int columnIndex) { return canEdit[columnIndex]; }
+
+        tblTecnicos.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "ID", "Técnico", "Estado"
+            }
+        ) {
+            Class[] types = new Class [] {
+                java.lang.Integer.class, java.lang.String.class, java.lang.String.class
+            };
+            boolean[] canEdit = new boolean [] {
+                false, false, false
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
         });
         tblTecnicos.setRowHeight(24);
         spTecnicos.setViewportView(tblTecnicos);
+
         btnguardar.setText("Guardar");
-        btnguardar.setFont(new java.awt.Font("Segoe UI", 1, 12));
+        btnguardar.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnguardar.setBackground(new java.awt.Color(29, 78, 216));
         btnguardar.setForeground(new java.awt.Color(255, 255, 255));
         btnguardar.addActionListener(this::btnguardarActionPerformed);
+
         btnmodificar.setText("Modificar");
-        btnmodificar.setFont(new java.awt.Font("Segoe UI", 1, 12));
+        btnmodificar.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnmodificar.setBackground(new java.awt.Color(29, 78, 216));
         btnmodificar.setForeground(new java.awt.Color(255, 255, 255));
         btnmodificar.addActionListener(this::btnmodificarActionPerformed);
+
         btnlimpiar.setText("Limpiar");
-        btnlimpiar.setFont(new java.awt.Font("Segoe UI", 1, 12));
+        btnlimpiar.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnlimpiar.setBackground(new java.awt.Color(29, 78, 216));
         btnlimpiar.setForeground(new java.awt.Color(255, 255, 255));
         btnlimpiar.addActionListener(this::btnlimpiarActionPerformed);
-        tbleventos.setModel(new javax.swing.table.DefaultTableModel(new Object[0][0], new String[]{"Nombre", "Fecha inicio", "Fecha fin", "Horario", "Lugar", "Estado"}) {
-            Class[] types = new Class[]{java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class};
-            boolean[] canEdit = new boolean[]{false, false, false, false, false, false};
-            @Override public Class getColumnClass(int columnIndex) { return types[columnIndex]; }
-            @Override public boolean isCellEditable(int rowIndex, int columnIndex) { return canEdit[columnIndex]; }
+
+        tbleventos.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Nombre", "Fecha inicio", "Fecha fin", "Horario", "Lugar", "Estado"
+            }
+        ) {
+            Class[] types = new Class [] {
+                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
+            };
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
         });
         tbleventos.setRowHeight(24);
         jScrollPane1.setViewportView(tbleventos);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
-        setLayout(layout);
-        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addGap(20, 20, 20)
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addComponent(jLabel2, 0, 910, 32767)
-            .addGroup(layout.createSequentialGroup().addComponent(jLabel4, 70, 220, 32767)
-            .addGap(14, 14, 14)
-            .addComponent(jLabel6, 70, 220, 32767)
-            .addGap(14, 14, 14)
-            .addComponent(jLabel10, 70, 220, 32767)
-            .addGap(14, 14, 14)
-            .addComponent(jLabel13, 70, 208, 32767))
-            .addGroup(layout.createSequentialGroup().addComponent(txtnombreevento, 70, 220, 32767)
-            .addGap(14, 14, 14)
-            .addComponent(txtresponsable, 70, 220, 32767)
-            .addGap(14, 14, 14)
-            .addComponent(txtsolicitante, 70, 220, 32767)
-            .addGap(14, 14, 14)
-            .addComponent(txtareasolicitante, 70, 208, 32767))
-            .addGroup(layout.createSequentialGroup().addComponent(jLabel5, 70, 220, 32767)
-            .addGap(14, 14, 14)
-            .addComponent(jLabel3, 70, 220, 32767)
-            .addGap(14, 14, 14)
-            .addComponent(jLabel8, 70, 220, 32767)
-            .addGap(14, 14, 14)
-            .addComponent(jLabel7, 70, 208, 32767))
-            .addGroup(layout.createSequentialGroup().addComponent(dtFechaInicio, 70, 220, 32767)
-            .addGap(14, 14, 14)
-            .addComponent(spHoraInicio, 70, 220, 32767)
-            .addGap(14, 14, 14)
-            .addComponent(dtFechaFin, 70, 220, 32767)
-            .addGap(14, 14, 14)
-            .addComponent(spHoraFin, 70, 208, 32767))
-            .addGroup(layout.createSequentialGroup().addComponent(jLabel12, 70, 330, 32767)
-            .addGap(14, 14, 14)
-            .addComponent(jLabel11, 70, 220, 32767)
-            .addGap(14, 14, 14)
-            .addComponent(lblMargenAntes, 70, 155, 32767)
-            .addGap(14, 14, 14)
-            .addComponent(lblMargenDespues, 70, 163, 32767))
-            .addGroup(layout.createSequentialGroup().addComponent(txtlugar, 70, 330, 32767)
-            .addGap(14, 14, 14)
-            .addComponent(cbestado, 70, 220, 32767)
-            .addGap(14, 14, 14)
-            .addComponent(spMargenAntes, 70, 155, 32767)
-            .addGap(14, 14, 14)
-            .addComponent(spMargenDespues, 70, 163, 32767))
-            .addComponent(lblMargenes, 0, 910, 32767)
-            .addGroup(layout.createSequentialGroup().addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addComponent(jLabel9, 0, 430, 32767)
-            .addComponent(spDescripcion, 0, 430, 32767))
-            .addGap(20, 20, 20)
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addComponent(lblTecnicos, 0, 460, 32767)
-            .addGroup(layout.createSequentialGroup().addComponent(cmbTecnico, 0, 250, 32767)
-            .addGap(8, 8, 8)
-            .addComponent(btnAgregarTecnico, -2, 90, -2)
-            .addGap(8, 8, 8)
-            .addComponent(btnQuitarTecnico, -2, 90, -2))
-            .addComponent(spTecnicos, 0, 460, 32767)))
-            .addGroup(layout.createSequentialGroup().addComponent(btnguardar, -2, 122, -2)
-            .addGap(12, 12, 12)
-            .addComponent(btnmodificar, -2, 122, -2)
-            .addGap(12, 12, 12)
-            .addComponent(btnlimpiar, -2, 122, -2))
-            .addComponent(jScrollPane1, 0, 910, 32767))
-            .addGap(20, 20, 20)));
-        layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addGap(16, 16, 16)
-            .addComponent(jLabel2, -2, -1, -2)
-            .addGap(14, 14, 14)
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE).addComponent(jLabel4, -2, -1, -2)
-            .addComponent(jLabel6, -2, -1, -2)
-            .addComponent(jLabel10, -2, -1, -2)
-            .addComponent(jLabel13, -2, -1, -2))
-            .addGap(5, 5, 5)
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addComponent(txtnombreevento, 28, 28, 28)
-            .addComponent(txtresponsable, 28, 28, 28)
-            .addComponent(txtsolicitante, 28, 28, 28)
-            .addComponent(txtareasolicitante, 28, 28, 28))
-            .addGap(10, 10, 10)
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE).addComponent(jLabel5, -2, -1, -2)
-            .addComponent(jLabel3, -2, -1, -2)
-            .addComponent(jLabel8, -2, -1, -2)
-            .addComponent(jLabel7, -2, -1, -2))
-            .addGap(5, 5, 5)
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addComponent(dtFechaInicio, 28, 28, 28)
-            .addComponent(spHoraInicio, 28, 28, 28)
-            .addComponent(dtFechaFin, 28, 28, 28)
-            .addComponent(spHoraFin, 28, 28, 28))
-            .addGap(10, 10, 10)
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE).addComponent(jLabel12, -2, -1, -2)
-            .addComponent(jLabel11, -2, -1, -2)
-            .addComponent(lblMargenAntes, -2, -1, -2)
-            .addComponent(lblMargenDespues, -2, -1, -2))
-            .addGap(5, 5, 5)
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addComponent(txtlugar, 28, 28, 28)
-            .addComponent(cbestado, 28, 28, 28)
-            .addComponent(spMargenAntes, 28, 28, 28)
-            .addComponent(spMargenDespues, 28, 28, 28))
-            .addGap(5, 5, 5)
-            .addComponent(lblMargenes, -2, -1, -2)
-            .addGap(10, 10, 10)
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addComponent(jLabel9, -2, -1, -2)
-            .addGap(5, 5, 5)
-            .addComponent(spDescripcion, 75, 105, 140))
-            .addGroup(layout.createSequentialGroup().addComponent(lblTecnicos, -2, -1, -2)
-            .addGap(5, 5, 5)
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE).addComponent(cmbTecnico, 28, 28, 28)
-            .addComponent(btnAgregarTecnico, -2, 28, -2)
-            .addComponent(btnQuitarTecnico, -2, 28, -2))
-            .addGap(6, 6, 6)
-            .addComponent(spTecnicos, 60, 71, 100)))
-            .addGap(10, 10, 10)
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE).addComponent(btnguardar, -2, 32, -2)
-            .addComponent(btnmodificar, -2, 32, -2)
-            .addComponent(btnlimpiar, -2, 32, -2))
-            .addGap(12, 12, 12)
-            .addComponent(jScrollPane1, 90, 145, 32767)
-            .addGap(16, 16, 16)));
+        this.setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(20, 20, 20)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel2, 0, 910, Short.MAX_VALUE)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jLabel4, 70, 220, Short.MAX_VALUE)
+                        .addGap(14, 14, 14)
+                        .addComponent(jLabel6, 70, 220, Short.MAX_VALUE)
+                        .addGap(14, 14, 14)
+                        .addComponent(jLabel10, 70, 220, Short.MAX_VALUE)
+                        .addGap(14, 14, 14)
+                        .addComponent(jLabel13, 70, 208, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(txtnombreevento, 70, 220, Short.MAX_VALUE)
+                        .addGap(14, 14, 14)
+                        .addComponent(txtresponsable, 70, 220, Short.MAX_VALUE)
+                        .addGap(14, 14, 14)
+                        .addComponent(txtsolicitante, 70, 220, Short.MAX_VALUE)
+                        .addGap(14, 14, 14)
+                        .addComponent(txtareasolicitante, 70, 208, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jLabel5, 70, 220, Short.MAX_VALUE)
+                        .addGap(14, 14, 14)
+                        .addComponent(jLabel3, 70, 220, Short.MAX_VALUE)
+                        .addGap(14, 14, 14)
+                        .addComponent(jLabel8, 70, 220, Short.MAX_VALUE)
+                        .addGap(14, 14, 14)
+                        .addComponent(jLabel7, 70, 208, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(dtFechaInicio, 70, 220, Short.MAX_VALUE)
+                        .addGap(14, 14, 14)
+                        .addComponent(spHoraInicio, 70, 220, Short.MAX_VALUE)
+                        .addGap(14, 14, 14)
+                        .addComponent(dtFechaFin, 70, 220, Short.MAX_VALUE)
+                        .addGap(14, 14, 14)
+                        .addComponent(spHoraFin, 70, 208, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jLabel12, 70, 330, Short.MAX_VALUE)
+                        .addGap(14, 14, 14)
+                        .addComponent(jLabel11, 70, 220, Short.MAX_VALUE)
+                        .addGap(14, 14, 14)
+                        .addComponent(lblMargenAntes, 70, 155, Short.MAX_VALUE)
+                        .addGap(14, 14, 14)
+                        .addComponent(lblMargenDespues, 70, 163, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(txtlugar, 70, 330, Short.MAX_VALUE)
+                        .addGap(14, 14, 14)
+                        .addComponent(cbestado, 70, 220, Short.MAX_VALUE)
+                        .addGap(14, 14, 14)
+                        .addComponent(spMargenAntes, 70, 155, Short.MAX_VALUE)
+                        .addGap(14, 14, 14)
+                        .addComponent(spMargenDespues, 70, 163, Short.MAX_VALUE))
+                    .addComponent(lblMargenes, 0, 910, Short.MAX_VALUE)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel9, 0, 430, Short.MAX_VALUE)
+                            .addComponent(spDescripcion, 0, 430, Short.MAX_VALUE))
+                        .addGap(20, 20, 20)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblTecnicos, 0, 460, Short.MAX_VALUE)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(cmbTecnico, 0, 250, Short.MAX_VALUE)
+                                .addGap(8, 8, 8)
+                                .addComponent(btnAgregarTecnico, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(8, 8, 8)
+                                .addComponent(btnQuitarTecnico, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(spTecnicos, 0, 460, Short.MAX_VALUE)))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(btnguardar, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(12, 12, 12)
+                        .addComponent(btnmodificar, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(12, 12, 12)
+                        .addComponent(btnlimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jScrollPane1, 0, 910, Short.MAX_VALUE))
+                .addGap(20, 20, 20))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(16, 16, 16)
+                .addComponent(jLabel2)
+                .addGap(14, 14, 14)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel4)
+                    .addComponent(jLabel6)
+                    .addComponent(jLabel10)
+                    .addComponent(jLabel13))
+                .addGap(5, 5, 5)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(txtnombreevento, 28, 28, 28)
+                    .addComponent(txtresponsable, 28, 28, 28)
+                    .addComponent(txtsolicitante, 28, 28, 28)
+                    .addComponent(txtareasolicitante, 28, 28, 28))
+                .addGap(10, 10, 10)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel5)
+                    .addComponent(jLabel3)
+                    .addComponent(jLabel8)
+                    .addComponent(jLabel7))
+                .addGap(5, 5, 5)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(dtFechaInicio, 28, 28, 28)
+                    .addComponent(spHoraInicio, 28, 28, 28)
+                    .addComponent(dtFechaFin, 28, 28, 28)
+                    .addComponent(spHoraFin, 28, 28, 28))
+                .addGap(10, 10, 10)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel12)
+                    .addComponent(jLabel11)
+                    .addComponent(lblMargenAntes)
+                    .addComponent(lblMargenDespues))
+                .addGap(5, 5, 5)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(txtlugar, 28, 28, 28)
+                    .addComponent(cbestado, 28, 28, 28)
+                    .addComponent(spMargenAntes, 28, 28, 28)
+                    .addComponent(spMargenDespues, 28, 28, 28))
+                .addGap(5, 5, 5)
+                .addComponent(lblMargenes)
+                .addGap(10, 10, 10)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jLabel9)
+                        .addGap(5, 5, 5)
+                        .addComponent(spDescripcion, 75, 106, 140))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(lblTecnicos)
+                        .addGap(5, 5, 5)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(cmbTecnico, 28, 28, 28)
+                            .addComponent(btnAgregarTecnico, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnQuitarTecnico, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(6, 6, 6)
+                        .addComponent(spTecnicos, 60, 71, 100)))
+                .addGap(10, 10, 10)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnguardar, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnmodificar, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnlimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(12, 12, 12)
+                .addComponent(jScrollPane1, 90, 145, Short.MAX_VALUE)
+                .addGap(16, 16, 16))
+        );
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnAgregarTecnicoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAgregarTecnicoActionPerformed
@@ -429,45 +526,45 @@ public class PanelEventos extends javax.swing.JPanel implements PanelActualizabl
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel6;
+    private javax.swing.JButton btnAgregarTecnico;
+    private javax.swing.JButton btnQuitarTecnico;
+    private javax.swing.JButton btnguardar;
+    private javax.swing.JButton btnlimpiar;
+    private javax.swing.JButton btnmodificar;
+    private javax.swing.JComboBox<java.lang.String> cbestado;
+    private javax.swing.JComboBox<com.mycompany.proyecto3p.persistencia.TecnicosSql.Tecnico> cmbTecnico;
+    private com.toedter.calendar.JDateChooser dtFechaFin;
+    private com.toedter.calendar.JDateChooser dtFechaInicio;
     private javax.swing.JLabel jLabel10;
-    private javax.swing.JLabel jLabel13;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel8;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel11;
+    private javax.swing.JLabel jLabel12;
+    private javax.swing.JLabel jLabel13;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
+    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblMargenAntes;
     private javax.swing.JLabel lblMargenDespues;
-    private javax.swing.JLabel jLabel9;
-    private javax.swing.JLabel lblTecnicos;
     private javax.swing.JLabel lblMargenes;
+    private javax.swing.JLabel lblTecnicos;
+    private javax.swing.JScrollPane spDescripcion;
+    private javax.swing.JSpinner spHoraFin;
+    private javax.swing.JSpinner spHoraInicio;
+    private javax.swing.JSpinner spMargenAntes;
+    private javax.swing.JSpinner spMargenDespues;
+    private javax.swing.JScrollPane spTecnicos;
+    private javax.swing.JTable tblTecnicos;
+    private javax.swing.JTable tbleventos;
+    private javax.swing.JTextField txtareasolicitante;
+    private javax.swing.JTextArea txtdescripcion;
+    private javax.swing.JTextField txtlugar;
     private javax.swing.JTextField txtnombreevento;
     private javax.swing.JTextField txtresponsable;
     private javax.swing.JTextField txtsolicitante;
-    private javax.swing.JTextField txtareasolicitante;
-    private javax.swing.JTextField txtlugar;
-    private com.toedter.calendar.JDateChooser dtFechaInicio;
-    private com.toedter.calendar.JDateChooser dtFechaFin;
-    private javax.swing.JSpinner spHoraInicio;
-    private javax.swing.JSpinner spHoraFin;
-    private javax.swing.JComboBox<java.lang.String> cbestado;
-    private javax.swing.JSpinner spMargenAntes;
-    private javax.swing.JSpinner spMargenDespues;
-    private javax.swing.JTextArea txtdescripcion;
-    private javax.swing.JScrollPane spDescripcion;
-    private javax.swing.JComboBox<com.mycompany.proyecto3p.persistencia.TecnicosSql.Tecnico> cmbTecnico;
-    private javax.swing.JButton btnAgregarTecnico;
-    private javax.swing.JButton btnQuitarTecnico;
-    private javax.swing.JTable tblTecnicos;
-    private javax.swing.JScrollPane spTecnicos;
-    private javax.swing.JButton btnguardar;
-    private javax.swing.JButton btnmodificar;
-    private javax.swing.JButton btnlimpiar;
-    private javax.swing.JTable tbleventos;
-    private javax.swing.JScrollPane jScrollPane1;
     // End of variables declaration//GEN-END:variables
 }

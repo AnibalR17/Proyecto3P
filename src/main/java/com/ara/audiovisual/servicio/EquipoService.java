@@ -17,14 +17,14 @@ public class EquipoService {
         this.auditoria = auditoria;
     }
 
-    /** Cualquier rol puede consultar el inventario. */
+    
     public List<Equipo> listar(Usuario actor) {
         Permisos.exigirActivo(actor);
         auditoria.consulta(actor, "Consultó el inventario");
         return repo.leer(d -> new ArrayList<>(d.equipos));
     }
 
-    /** Equipos que pueden salir (disponibles o reservados). Uso interno de los formularios. */
+    
     public List<Equipo> paraSalida(Usuario actor) {
         Permisos.exigirActivo(actor);
         return repo.leer(d -> d.equipos.stream()
@@ -61,7 +61,7 @@ public class EquipoService {
         });
     }
 
-    /** Cambia entre Disponible, Reservado y Mantenimiento. "Prestado" solo lo fija una salida. */
+    
     public void cambiarEstado(Usuario actor, long id, EstadoEquipo nuevo) {
         Permisos.exigirEscritura(actor);
         if (nuevo == EstadoEquipo.PRESTADO) {

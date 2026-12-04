@@ -4,7 +4,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 
-/** Conexiones físicas: cada operación identifica al actor y cierra su conexión. */
+
 public class ConexionSql {
     public Connection abrir(Integer usuarioId) throws SQLException {
         Connection conexion = new ClaseConexion().conectar();

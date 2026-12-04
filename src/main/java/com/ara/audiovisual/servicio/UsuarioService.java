@@ -7,7 +7,6 @@ import com.ara.audiovisual.persistencia.Repositorio;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Gestión de usuarios: solo el administrador los crea; no existe autoregistro. */
 public class UsuarioService {
     private final Repositorio repo;
     private final AuditoriaService auditoria;
@@ -51,7 +50,6 @@ public class UsuarioService {
         return repo.leer(d -> new ArrayList<>(d.usuarios));
     }
 
-    /** Usuarios que pueden figurar como técnico en una salida o devolución (Editor o Administrador activos). */
     public List<Usuario> tecnicos(Usuario actor) {
         Permisos.exigirActivo(actor);
         return repo.leer(d -> d.usuarios.stream()

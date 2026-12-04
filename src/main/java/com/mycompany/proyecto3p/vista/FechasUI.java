@@ -6,7 +6,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.*;
 import javax.swing.*;
 
-/** Conversión entre los calendarios Swing y las fechas locales de SQL Server. */
+
 public final class FechasUI {
     private FechasUI() {}
     public static final Locale ESPANOL=Locale.of("es","HN");

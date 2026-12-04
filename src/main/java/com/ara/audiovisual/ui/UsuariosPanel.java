@@ -18,7 +18,7 @@ import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 
-/** Solo visible para el administrador: los usuarios se crean aquí, no existe autoregistro. */
+
 public class UsuariosPanel extends PanelBase {
     private static final long serialVersionUID = 1L;
 

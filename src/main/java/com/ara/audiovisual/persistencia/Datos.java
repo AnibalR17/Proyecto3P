@@ -7,7 +7,6 @@ import com.ara.audiovisual.modelo.Usuario;
 import java.io.Serializable;
 import java.util.ArrayList;
 
-/** Contenedor de todos los datos del sistema (lo que se guarda en disco y se respalda). */
 public class Datos implements Serializable {
     private static final long serialVersionUID = 1L;
 

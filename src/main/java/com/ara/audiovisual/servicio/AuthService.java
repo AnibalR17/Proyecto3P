@@ -12,7 +12,7 @@ public class AuthService {
         this.repo = repo;
     }
 
-    /** Devuelve el usuario si las credenciales son válidas; si no, lanza un error genérico. */
+    
     public Usuario iniciarSesion(String username, char[] clave) {
         String u = username == null ? "" : username.trim().toLowerCase();
         Usuario usuario = repo.leer(d -> d.usuarios.stream()
@@ -20,7 +20,7 @@ public class AuthService {
 
         boolean ok;
         if (usuario == null) {
-            Seguridad.hash(clave, SAL_FALSA); // igualar tiempos de respuesta
+            Seguridad.hash(clave, SAL_FALSA);
             ok = false;
         } else {
             ok = usuario.isActivo() && Seguridad.verificar(clave, usuario.getSal(), usuario.getHash());

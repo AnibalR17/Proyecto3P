@@ -5,7 +5,6 @@ import com.mycompany.proyecto3p.servicio.ServicioSql;
 import java.util.List;
 import static com.mycompany.proyecto3p.servicio.ServicioSql.*;
 
-/** Catálogo de tipos de equipo; conserva la tabla categoria_equipo del esquema existente. */
 public class EquiposSql {
     private final ServicioSql servicio;
     private final Usuario usuario;

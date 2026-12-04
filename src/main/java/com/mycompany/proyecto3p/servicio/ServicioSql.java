@@ -8,7 +8,6 @@ import java.sql.*;
 import java.time.LocalDateTime;
 import java.util.*;
 
-/** Operaciones contra el esquema ARA existente; no utiliza datos.bin ni crea tablas. */
 public class ServicioSql {
     public static final String ADMIN_INICIAL = "admin";
     public static final String EMAIL_ADMIN = "admin@empresa.com";
@@ -67,7 +66,6 @@ public class ServicioSql {
     }
 
     public static int idInsertado(Connection conexion, String sql, Object... argumentos) throws SQLException {
-        // OUTPUT INTO permite obtener el ID aun cuando existen triggers en la tabla.
         String consulta = "DECLARE @ids TABLE(id int); " + sql + "; SELECT id FROM @ids;";
         try (PreparedStatement sentencia = preparar(conexion, consulta, argumentos)) {
             boolean resultado = sentencia.execute();
@@ -92,7 +90,7 @@ public class ServicioSql {
         crearAdministradorSemilla();
     }
 
-    /** Conserva las credenciales existentes. Solo completa la semilla pendiente del script SQL. */
+    
     public void crearAdministradorSemilla() {
         escribir(null, conexion -> {
             List<Integer> usuarios = listar(conexion, "SELECT id FROM dbo.usuario WITH (UPDLOCK,HOLDLOCK)", f -> f.getInt(1));
