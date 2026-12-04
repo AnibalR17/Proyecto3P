@@ -13,7 +13,7 @@ public class PanelReportes extends JPanel implements PanelActualizable {
     public static class Item {
         public final int id;public final String nombre;
         public Item(int id,String nombre){this.id=id;this.nombre=nombre;}
-        @Override public String toString(){return nombre;}
+        @Override public String toString(){return (id==0?"":id+" - ")+nombre;}
     }
     public static class Informe {
         public final int id,eventoId,tecnicoId;
@@ -120,18 +120,18 @@ public class PanelReportes extends JPanel implements PanelActualizable {
         btnActualizar.setBackground(new java.awt.Color(29, 78, 216));
         btnActualizar.setForeground(new java.awt.Color(255, 255, 255));
         btnActualizar.addActionListener(this::btnActualizarActionPerformed);
-        lblTecnico.setText("Técnico del evento");
+        lblTecnico.setText("Agregar técnico al evento");
         lblTecnico.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblTecnico.setForeground(new java.awt.Color(31, 41, 55));
-        btnAsignar.setText("Asignar técnico");
+        btnAsignar.setText("Agregar técnico");
         btnAsignar.setFont(new java.awt.Font("Segoe UI", 1, 12));
         btnAsignar.setBackground(new java.awt.Color(29, 78, 216));
         btnAsignar.setForeground(new java.awt.Color(255, 255, 255));
         btnAsignar.addActionListener(this::btnAsignarActionPerformed);
-        lblAsignacion.setText("La asignación se aplica al evento del reporte seleccionado.");
+        lblAsignacion.setText("Se conservan los técnicos actuales. Para quitarlos, abra Eventos.");
         lblAsignacion.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblAsignacion.setForeground(new java.awt.Color(31, 41, 55));
-        tabla.setModel(new javax.swing.table.DefaultTableModel(new Object[0][0], new String[]{"N.º solicitud", "Evento", "Técnico", "Generado", "Estado", "Archivo PDF", "Token QR"}) {
+        tabla.setModel(new javax.swing.table.DefaultTableModel(new Object[0][0], new String[]{"N.º solicitud", "Evento", "Técnicos", "Generado", "Estado", "Archivo PDF", "Token QR"}) {
             Class[] types = new Class[]{java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class};
             boolean[] canEdit = new boolean[]{false, false, false, false, false, false, false};
             @Override public Class getColumnClass(int columnIndex) { return types[columnIndex]; }

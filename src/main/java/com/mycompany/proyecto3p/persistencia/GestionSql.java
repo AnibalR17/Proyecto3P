@@ -17,7 +17,43 @@ public class GestionSql {
                          String estado, String estadoVisible, String ubicacion, String detalles, int equipoId,
                          boolean reservada) {}
     public record Evento(int id, String nombre, LocalDateTime inicio, LocalDateTime fin, String lugar,
-                         String responsable, String solicitante, String area, String descripcion, String estado) {}
+                         String responsable, String solicitante, String area, String descripcion, String estado,
+                         int margenAntesMin, int margenDespuesMin) {}
+    public record AsignacionUnidad(String evento, String solicitud, LocalDateTime inicio,
+                                  LocalDateTime fin, String tecnicos) {}
+
+    public void validarTecnicoEvento(Integer eventoId, int tecnicoId) {
+        servicio.consultar(usuario, conexion -> {
+            TecnicosEventoSql.exigirDisponible(conexion, eventoId, tecnicoId);
+            auditar(conexion, "CONSULTA", "evento_tecnico", "tecnico:" + tecnicoId);
+            return null;
+        });
+    }
+
+    public List<TecnicosSql.Tecnico> tecnicosEvento(int eventoId) {
+        return servicio.consultar(usuario, conexion -> {
+            var tecnicos = TecnicosEventoSql.listarAsignados(conexion, eventoId);
+            auditar(conexion, "CONSULTA", "evento_tecnico", Integer.toString(eventoId));
+            return tecnicos;
+        });
+    }
+
+    public List<AsignacionUnidad> asignacionesUnidad(int unidadId) {
+        return servicio.consultar(usuario, conexion -> {
+            var asignaciones = listar(conexion, """
+                SELECT e.nombre,r.numero_solicitud,ru.bloqueo_inicio,ru.bloqueo_fin,
+                  STUFF((SELECT N', '+t.nombre FROM dbo.evento_tecnico et
+                    JOIN dbo.tecnico t ON t.id=et.tecnico_id WHERE et.evento_id=e.id
+                    ORDER BY t.nombre,t.id FOR XML PATH(''),TYPE).value('.','nvarchar(max)'),1,2,N'')
+                FROM dbo.reserva_unidad ru JOIN dbo.reserva r ON r.id=ru.reserva_id
+                JOIN dbo.evento e ON e.id=r.evento_id WHERE ru.unidad_id=? AND ru.activa=1
+                ORDER BY ru.bloqueo_inicio,r.id
+                """, f -> new AsignacionUnidad(f.getString(1),f.getString(2),f.getTimestamp(3).toLocalDateTime(),
+                        f.getTimestamp(4).toLocalDateTime(),f.getString(5)), unidadId);
+            auditar(conexion, "CONSULTA", "evento_tecnico", "unidad:" + unidadId);
+            return asignaciones;
+        });
+    }
 
     public List<Unidad> inventario() {
         return servicio.consultar(usuario, conexion -> {
@@ -78,24 +114,26 @@ public class GestionSql {
 
     public List<Evento> eventos() {
         return servicio.consultar(usuario, conexion -> {
-            List<Evento> eventos = listar(conexion, "SELECT id,nombre,fecha_inicio,fecha_fin,lugar,responsable,solicitante,area_solicitante,descripcion,estado FROM dbo.evento ORDER BY fecha_inicio DESC,id DESC",
-                    f -> new Evento(f.getInt(1), f.getString(2), f.getTimestamp(3).toLocalDateTime(), f.getTimestamp(4).toLocalDateTime(), f.getString(5), f.getString(6), f.getString(7), f.getString(8), f.getString(9), f.getString(10)));
+            List<Evento> eventos = listar(conexion, "SELECT id,nombre,fecha_inicio,fecha_fin,lugar,responsable,solicitante,area_solicitante,descripcion,estado,margen_antes_min,margen_despues_min FROM dbo.evento ORDER BY fecha_inicio DESC,id DESC",
+                    f -> new Evento(f.getInt(1), f.getString(2), f.getTimestamp(3).toLocalDateTime(), f.getTimestamp(4).toLocalDateTime(), f.getString(5), f.getString(6), f.getString(7), f.getString(8), f.getString(9), f.getString(10), f.getInt(11), f.getInt(12)));
             auditar(conexion, "CONSULTA", "evento", null);
             return eventos;
         });
     }
 
-    public void guardarEvento(Integer id, Evento evento) {
+    public void guardarEvento(Integer id, Evento evento, List<Integer> tecnicos) {
         if (evento.nombre().isBlank() || evento.lugar().isBlank() || evento.responsable().isBlank()
                 || evento.solicitante().isBlank() || evento.area().isBlank()) throw new IllegalArgumentException("Complete nombre, lugar, responsable, solicitante y área.");
         if (!evento.fin().isAfter(evento.inicio())) throw new IllegalArgumentException("El fin del evento debe ser posterior al inicio.");
+        if (evento.margenAntesMin() < 0 || evento.margenDespuesMin() < 0)
+            throw new IllegalArgumentException("Los márgenes de reserva deben ser cero o positivos.");
         if (id == null && !"PENDIENTE".equals(evento.estado()))
             throw new IllegalArgumentException("Cree el evento como Pendiente, asigne los equipos en Reservas y después confírmelo.");
         servicio.escribir(usuario, conexion -> {
             int eventoId;
-            Object[] valores = {evento.nombre().trim(), evento.inicio(), evento.fin(), evento.lugar().trim(), evento.responsable().trim(), evento.solicitante().trim(), evento.area().trim(), evento.descripcion().trim(), evento.estado(), usuario.getId()};
+            Object[] valores = {evento.nombre().trim(), evento.inicio(), evento.fin(), evento.lugar().trim(), evento.responsable().trim(), evento.solicitante().trim(), evento.area().trim(), evento.descripcion().trim(), evento.margenAntesMin(), evento.margenDespuesMin(), evento.estado(), usuario.getId()};
             if (id == null) {
-                eventoId = idInsertado(conexion, "INSERT dbo.evento(nombre,fecha_inicio,fecha_fin,lugar,responsable,solicitante,area_solicitante,descripcion,estado,creado_por) OUTPUT inserted.id INTO @ids VALUES(?,?,?,?,?,?,?,?,?,?)", valores);
+                eventoId = idInsertado(conexion, "INSERT dbo.evento(nombre,fecha_inicio,fecha_fin,lugar,responsable,solicitante,area_solicitante,descripcion,margen_antes_min,margen_despues_min,estado,creado_por) OUTPUT inserted.id INTO @ids VALUES(?,?,?,?,?,?,?,?,?,?,?,?)", valores);
                 ReservasSql.crearPendiente(conexion, eventoId, usuario.getId());
             } else {
                 eventoId = id;
@@ -103,13 +141,14 @@ public class GestionSql {
                 if ("PENDIENTE".equals(evento.estado()) && !listar(conexion,
                         "SELECT id FROM dbo.reserva WHERE evento_id=? AND estado='APROBADA'", f -> f.getInt(1), eventoId).isEmpty())
                     throw new IllegalArgumentException("Cancele las reservas aprobadas antes de volver el evento a Pendiente.");
-                Object[] modificacion = java.util.Arrays.copyOf(valores, 11); modificacion[10] = id;
-                if (ejecutar(conexion, "UPDATE dbo.evento SET nombre=?,fecha_inicio=?,fecha_fin=?,lugar=?,responsable=?,solicitante=?,area_solicitante=?,descripcion=?,estado=?,modificado_por=? WHERE id=?", modificacion) == 0)
+                Object[] modificacion = java.util.Arrays.copyOf(valores, 13); modificacion[12] = id;
+                if (ejecutar(conexion, "UPDATE dbo.evento SET nombre=?,fecha_inicio=?,fecha_fin=?,lugar=?,responsable=?,solicitante=?,area_solicitante=?,descripcion=?,margen_antes_min=?,margen_despues_min=?,estado=?,modificado_por=? WHERE id=?", modificacion) == 0)
                     throw new IllegalArgumentException("El evento seleccionado ya no existe.");
                 if ("PENDIENTE".equals(evento.estado()) && listar(conexion,
                         "SELECT id FROM dbo.reserva WHERE evento_id=? AND estado IN ('PENDIENTE','APROBADA')", f -> f.getInt(1), eventoId).isEmpty())
                     ReservasSql.crearPendiente(conexion, eventoId, usuario.getId());
             }
+            TecnicosEventoSql.guardar(conexion, eventoId, tecnicos);
             if ("CONFIRMADO".equals(evento.estado())) ReservasSql.confirmarEvento(conexion, eventoId, usuario.getId());
             return null;
         });

@@ -19,14 +19,11 @@ public class ReportesSql implements PanelReportes.Datos {
 
     @Override public void asignarTecnico(int informeId,int tecnicoId) {
         servicio.escribir(usuario,c -> {
-            if(listar(c,"SELECT id FROM dbo.tecnico WITH (UPDLOCK,HOLDLOCK) WHERE id=? AND activo=1",f -> f.getInt(1),tecnicoId).isEmpty())
-                throw new IllegalArgumentException("Seleccione un técnico activo.");
             var eventos=listar(c,"SELECT e.id FROM dbo.informe i JOIN dbo.reserva r ON r.id=i.reserva_id JOIN dbo.evento e WITH (UPDLOCK,HOLDLOCK) ON e.id=r.evento_id WHERE i.id=?",
                     f -> f.getInt(1),informeId);
             if(eventos.isEmpty())throw new IllegalArgumentException("El reporte seleccionado ya no existe.");
             int eventoId=eventos.getFirst();
-            ejecutar(c,"DELETE dbo.evento_tecnico WHERE evento_id=?",eventoId);
-            ejecutar(c,"INSERT dbo.evento_tecnico(evento_id,tecnico_id) VALUES(?,?)",eventoId,tecnicoId);
+            TecnicosEventoSql.agregar(c,eventoId,tecnicoId);
             return null;
         });
     }
@@ -34,10 +31,10 @@ public class ReportesSql implements PanelReportes.Datos {
         return servicio.consultar(usuario,c -> {
             var informes = listar(c,"""
                 SELECT i.id,r.numero_solicitud,e.nombre,CONVERT(varchar(16),i.generado_en,120),i.estado,i.ruta_pdf,CONVERT(varchar(36),i.token_qr),
-                  e.id,COALESCE(t.id,0),t.nombre
+                  e.id,0,
+                  STUFF((SELECT N', '+te.nombre FROM dbo.evento_tecnico et JOIN dbo.tecnico te ON te.id=et.tecnico_id
+                    WHERE et.evento_id=e.id ORDER BY te.nombre,te.id FOR XML PATH(''),TYPE).value('.','nvarchar(max)'),1,2,N'')
                 FROM dbo.informe i JOIN dbo.reserva r ON r.id=i.reserva_id JOIN dbo.evento e ON e.id=r.evento_id
-                OUTER APPLY (SELECT TOP(1) te.id,te.nombre FROM dbo.evento_tecnico et JOIN dbo.tecnico te ON te.id=et.tecnico_id
-                  WHERE et.evento_id=e.id ORDER BY te.id) t
                 ORDER BY i.generado_en DESC,i.id DESC
                 """,f -> new PanelReportes.Informe(f.getInt(1),f.getString(2),f.getString(3),f.getString(4),f.getString(5),f.getString(6),f.getString(7),f.getInt(8),f.getInt(9),f.getString(10)));
             auditar(c,"CONSULTA","informe",null); return informes;

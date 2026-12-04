@@ -98,7 +98,7 @@ public class PanelTecnicos extends JPanel implements PanelActualizable {
         });
         tabla.setRowHeight(24);
         spTabla.setViewportView(tabla);
-        lblAyuda.setText("Los técnicos activos estarán disponibles en Reportes y en Entradas y Salidas.");
+        lblAyuda.setText("Asigne los técnicos activos a cada evento desde Eventos.");
         lblAyuda.setFont(new java.awt.Font("Segoe UI", 1, 12));
         lblAyuda.setForeground(new java.awt.Color(31, 41, 55));
         lblTitulo.setText("Gestión de técnicos");

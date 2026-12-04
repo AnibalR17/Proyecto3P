@@ -13,8 +13,15 @@ public class MovimientosSql implements PanelSalidasDevoluciones.Datos {
 
     @Override public boolean puedeEscribir() { return usuario != null && usuario.getRol().puedeEscribir(); }
 
-    @Override public List<PanelSalidasDevoluciones.Item> tecnicos() {
-        return servicio.consultar(usuario,c -> listar(c,"SELECT id,nombre FROM dbo.tecnico WHERE activo=1 ORDER BY nombre",f -> new PanelSalidasDevoluciones.Item(f.getInt(1),f.getString(2))));
+    @Override public List<PanelSalidasDevoluciones.Item> tecnicos(int reservaId) {
+        return servicio.consultar(usuario,c -> {
+            var tecnicos=listar(c,"""
+                SELECT t.id,t.nombre FROM dbo.reserva r JOIN dbo.evento_tecnico et ON et.evento_id=r.evento_id
+                JOIN dbo.tecnico t ON t.id=et.tecnico_id WHERE r.id=? AND t.activo=1 ORDER BY t.nombre,t.id
+                """,f -> new PanelSalidasDevoluciones.Item(f.getInt(1),f.getString(2)),reservaId);
+            auditar(c,"CONSULTA","evento_tecnico", "reserva:"+reservaId);
+            return tecnicos;
+        });
     }
     @Override public List<PanelSalidasDevoluciones.ReservaMov> reservas() {
         return servicio.consultar(usuario,c -> {
@@ -39,7 +46,7 @@ public class MovimientosSql implements PanelSalidasDevoluciones.Datos {
 
     private void registrar(int id,int tecnico,String notas,List<String> danados) {
         servicio.escribir(usuario,c -> {
-            if (listar(c,"SELECT id FROM dbo.tecnico WHERE id=? AND activo=1",f -> f.getInt(1),tecnico).isEmpty()) throw new IllegalArgumentException("Seleccione un técnico activo.");
+            TecnicosEventoSql.exigirAsignado(c,id,tecnico);
             if (danados != null && !danados.isEmpty() && notas.isBlank()) throw new IllegalArgumentException("Explique los daños en las observaciones.");
             // El trigger finaliza la reserva al insertar DEVOLUCION; los daños van en la misma transacción.
             ejecutar(c,"INSERT dbo.movimiento(reserva_id,tipo,tecnico_id,notas,registrado_por) VALUES(?,?,?,?,?)",id,danados == null ? "SALIDA" : "DEVOLUCION",tecnico,notas,usuario.getId());

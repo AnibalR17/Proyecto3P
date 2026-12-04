@@ -123,7 +123,7 @@
     </Component>
     <Component class="javax.swing.JLabel" name="lblTecnico">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Técnico del evento"/>
+        <Property name="text" type="java.lang.String" value="Agregar técnico al evento"/>
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Segoe UI" size="12" style="1"/></Property>
         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="37" green="29" red="1f" type="rgb"/></Property>
       </Properties>
@@ -133,7 +133,7 @@
     </Component>
     <Component class="javax.swing.JButton" name="btnAsignar">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Asignar técnico"/>
+        <Property name="text" type="java.lang.String" value="Agregar técnico"/>
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Segoe UI" size="12" style="1"/></Property>
         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="d8" green="4e" red="1d" type="rgb"/></Property>
         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="ff" red="ff" type="rgb"/></Property>
@@ -142,7 +142,7 @@
     </Component>
     <Component class="javax.swing.JLabel" name="lblAsignacion">
       <Properties>
-        <Property name="text" type="java.lang.String" value="La asignación se aplica al evento del reporte seleccionado."/>
+        <Property name="text" type="java.lang.String" value="Se conservan los técnicos actuales. Para quitarlos, abra Eventos."/>
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Segoe UI" size="12" style="1"/></Property>
         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="37" green="29" red="1f" type="rgb"/></Property>
       </Properties>
@@ -152,7 +152,7 @@
       <SubComponents>
         <Component class="javax.swing.JTable" name="tabla">
           <Properties>
-            <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor"><Table columnCount="7" rowCount="0"><Column editable="false" title="N.º solicitud" type="java.lang.String"/><Column editable="false" title="Evento" type="java.lang.String"/><Column editable="false" title="Técnico" type="java.lang.String"/><Column editable="false" title="Generado" type="java.lang.String"/><Column editable="false" title="Estado" type="java.lang.String"/><Column editable="false" title="Archivo PDF" type="java.lang.String"/><Column editable="false" title="Token QR" type="java.lang.String"/></Table></Property>
+            <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor"><Table columnCount="7" rowCount="0"><Column editable="false" title="N.º solicitud" type="java.lang.String"/><Column editable="false" title="Evento" type="java.lang.String"/><Column editable="false" title="Técnicos" type="java.lang.String"/><Column editable="false" title="Generado" type="java.lang.String"/><Column editable="false" title="Estado" type="java.lang.String"/><Column editable="false" title="Archivo PDF" type="java.lang.String"/><Column editable="false" title="Token QR" type="java.lang.String"/></Table></Property>
             <Property name="rowHeight" type="int" value="24"/>
           </Properties>
         </Component>

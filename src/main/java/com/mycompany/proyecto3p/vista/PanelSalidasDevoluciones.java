@@ -19,7 +19,7 @@ public class PanelSalidasDevoluciones extends JPanel implements PanelActualizabl
         public final int id;
         public final String nombre;
         public Item(int id, String nombre) { this.id = id; this.nombre = nombre; }
-        @Override public String toString() { return nombre; }
+        @Override public String toString() { return (id == 0 ? "" : id + " - ") + nombre; }
     }
 
     /** Reserva APROBADA (o ya FINALIZADA) con sus movimientos. */
@@ -46,8 +46,8 @@ public class PanelSalidasDevoluciones extends JPanel implements PanelActualizabl
     }
 
     public interface Datos {
-        /** tecnico con activo = 1. */
-        List<Item> tecnicos();
+        /** Técnicos activos asignados al evento de la reserva. */
+        List<Item> tecnicos(int reservaId);
         default boolean puedeEscribir() { return false; }
         /** Reservas con estado APROBADA o FINALIZADA, con su salida/devolucion si existen. */
         List<ReservaMov> reservas();
@@ -86,12 +86,6 @@ public class PanelSalidasDevoluciones extends JPanel implements PanelActualizabl
         refrescar();
     }
     @Override public void refrescar() {
-        Item seleccionado=(Item)cmbTecnico.getSelectedItem();
-        cmbTecnico.removeAllItems(); cmbTecnico.addItem(new Item(0,"Seleccione..."));
-        for (Item tecnico:datos.tecnicos()) {
-            cmbTecnico.addItem(tecnico);
-            if (seleccionado != null && seleccionado.id==tecnico.id) cmbTecnico.setSelectedItem(tecnico);
-        }
         recargar(0);
     }
 
@@ -117,6 +111,10 @@ public class PanelSalidasDevoluciones extends JPanel implements PanelActualizabl
         int fila = tblReservas.getSelectedRow();
         if (fila < 0 || fila >= reservas.size()) return;
         ReservaMov r = reservas.get(fila);
+        cmbTecnico.removeAllItems();
+        cmbTecnico.addItem(new Item(0,"Seleccione..."));
+        for (Item tecnico : datos.tecnicos(r.id)) cmbTecnico.addItem(tecnico);
+        cmbTecnico.setToolTipText("Técnicos asignados al evento. Puede administrarlos en Eventos.");
         txtReserva.setText(r.numero);
         txtEvento.setText(r.evento);
         if ("FINALIZADA".equals(r.estado)) {
@@ -139,7 +137,8 @@ public class PanelSalidasDevoluciones extends JPanel implements PanelActualizabl
         txtReserva.setText("");
         txtEvento.setText("");
         txtSituacion.setText("");
-        cmbTecnico.setSelectedIndex(0);
+        cmbTecnico.removeAllItems();
+        cmbTecnico.addItem(new Item(0,"Seleccione una reserva"));
         txtNotas.setText("");
         puedeMarcarDanos = false;
         modeloEquipos.setRowCount(0);
@@ -164,7 +163,7 @@ public class PanelSalidasDevoluciones extends JPanel implements PanelActualizabl
 
     private Item tecnicoElegido() {
         Item t = (Item) cmbTecnico.getSelectedItem();
-        if (t == null || t.id == 0) { aviso("Seleccione el tecnico responsable."); return null; }
+        if (t == null || t.id == 0) { aviso("Seleccione un técnico asignado al evento. Si la lista está vacía, agréguelo desde Eventos."); return null; }
         return t;
     }
 
@@ -228,7 +227,7 @@ public class PanelSalidasDevoluciones extends JPanel implements PanelActualizabl
 
     /** No genera registros ni simula escrituras mientras no exista un servicio configurado. */
     private static final class DatosSinConexion implements Datos {
-        @Override public List<Item> tecnicos() { return List.of(); }
+        @Override public List<Item> tecnicos(int reservaId) { return List.of(); }
         @Override public List<ReservaMov> reservas() { return List.of(); }
         @Override public List<Equipo> equipos(int reservaId) { return List.of(); }
         @Override public void registrarSalida(int reservaId, int tecnicoId, String notas) {

@@ -11,7 +11,7 @@ public class TecnicosSql {
     public TecnicosSql(ServicioSql servicio,Usuario usuario) { this.servicio=servicio; this.usuario=usuario; }
 
     public record Tecnico(int id,String nombre,String telefono,String email,boolean activo) {
-        @Override public String toString() { return nombre + (activo ? "" : " (inactivo)"); }
+        @Override public String toString() { return (id == 0 ? "" : id + " - ") + nombre + (activo ? "" : " (inactivo)"); }
     }
 
     public List<Tecnico> listarTecnicos(boolean soloActivos) {
